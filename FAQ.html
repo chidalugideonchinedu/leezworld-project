@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FAQs | Leez World</title>
+  <meta name="description" content="Frequently Asked Questions about orders, shipping, returns and support at Leez World.">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .faq-hero { background: linear-gradient(135deg, #1a1a1a, #2d2d2d); color: #fff; padding: 80px 0; text-align: center; }
+    .faq-hero .hero-badge { display: inline-block; background: #f36f21; color: #fff; padding: 6px 16px; border-radius: 20px; font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 18px; }
+    .faq-hero h1 { font-size: 2.8rem; font-weight: 800; margin-bottom: 14px; }
+    .faq-hero p { color: rgba(255,255,255,.7); max-width: 560px; margin: 0 auto; }
+    .faq-container { padding: 70px 0; max-width: 780px; margin: 0 auto; }
+    .faq-accordion { margin-top: 40px; }
+    .faq-item { background: #fff; border-radius: 14px; margin-bottom: 12px; box-shadow: 0 2px 12px rgba(0,0,0,0.06); overflow: hidden; }
+    .faq-question { width: 100%; background: none; border: none; padding: 20px 24px; display: flex; justify-content: space-between; align-items: center; text-align: left; font-size: 15px; font-weight: 600; cursor: pointer; font-family: inherit; color: #1a1a1a; transition: background .2s; gap: 16px; }
+    .faq-question:hover { background: #fafafa; }
+    .faq-item.open .faq-question { color: #f36f21; }
+    .faq-icon { font-size: 1.4rem; font-weight: 300; color: #f36f21; flex-shrink: 0; transition: transform .3s; line-height: 1; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-answer { max-height: 0; overflow: hidden; transition: max-height .4s ease, padding .3s; }
+    .faq-item.open .faq-answer { max-height: 300px; }
+    .faq-answer p { padding: 0 24px 20px; color: #555; font-size: 14px; line-height: 1.8; margin: 0; }
+    .faq-footer { text-align: center; margin-top: 50px; padding: 40px; background: #fff; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
+    .faq-footer p { font-size: 1.1rem; font-weight: 600; margin-bottom: 16px; }
+    .contact-btn { display: inline-block; background: #f36f21; color: #fff; padding: 14px 32px; border-radius: 10px; font-weight: 700; font-size: 15px; transition: background .2s; }
+    .contact-btn:hover { background: #d15810; }
+    .faq-cats { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-bottom: 10px; }
+    .faq-cat-btn { padding: 8px 18px; border-radius: 20px; border: 1px solid #ddd; background: #fff; font-size: 13px; font-weight: 600; cursor: pointer; transition: all .2s; font-family: inherit; }
+    .faq-cat-btn.active, .faq-cat-btn:hover { background: #f36f21; color: #fff; border-color: #f36f21; }
+  </style>
+</head>
+<body>
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+
+      <nav class="navbar">
+        <div class="navbar-top">
+            <div class="logo">
+                <a href="index.html">leez <span>world.</span></a>
+            </div>
+<div class="nav-icons">
+                <a href="login.html" class="user-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 21v-2a4 4 0 0 0-3-3.87"></path>
+                        <path d="M4 21v-2a4 4 0 0 1 3-3.87"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                </a>
+                <a href="wishlist.html" class="wishlist-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                    </svg>
+                </a>
+                <button class="header-search-toggle" id="headerSearchToggle" aria-label="Search">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </button>
+                <div class="cart-trigger" id="cart-btn">
+                    <a href="cart.html" class="cart-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                            <path d="M16 10a4 4 0 0 1-8 0"></path>
+                        </svg>
+                        <span id="cart-count">0</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+
+        <div class="navbar-bottom">
+            <div class="nav-links" id="navLinks">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="product.html">Shop</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="showroom.html">Showroom</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="FAQ.html">FAQ</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="header-search-panel" id="headerSearchPanel">
+        <div class="header-search-panel-inner">
+            <div class="header-search-panel-input-row">
+                <div class="header-search-panel-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </div>
+                <input
+                    type="text"
+                    id="headerPanelInput"
+                    class="header-search-input"
+                    placeholder="Search products by name, category, material..."
+                    autocomplete="off"
+                >
+                <button type="button" class="header-search-close" id="headerPanelClose" aria-label="Close search">
+                    &times;
+                </button>
+            </div>
+            <ul class="header-search-dropdown header-search-panel-results" id="headerPanelResults"></ul>
+        </div>
+    </div>
+
+  <div class="faq-hero">
+    <div class="container">
+      <span class="hero-badge">Support Haven</span>
+      <h1>Frequently Asked Questions</h1>
+      <p>Everything you need to know about your Leez World experience â€” from delivery timelines to returns and customer support.</p>
+    </div>
+  </div>
+
+  <div class="container">
+    <section class="faq-container">
+      <div class="faq-cats">
+        <button class="faq-cat-btn active" onclick="filterFaq('all', this)">All</button>
+        <button class="faq-cat-btn" onclick="filterFaq('orders', this)">Orders</button>
+        <button class="faq-cat-btn" onclick="filterFaq('delivery', this)">Delivery</button>
+        <button class="faq-cat-btn" onclick="filterFaq('returns', this)">Returns</button>
+        <button class="faq-cat-btn" onclick="filterFaq('account', this)">Account</button>
+      </div>
+
+      <div class="faq-accordion" id="faqAccordion">
+        <div class="faq-item" data-cat="delivery">
+          <button class="faq-question">When will my order arrive? <span class="faq-icon">+</span></button>
+          <div class="faq-answer"><p>Orders are processed within <strong>1â€“2 business days</strong>. Standard shipping within Lagos takes 1â€“2 days; other states take 3â€“7 business days depending on location. You'll receive a tracking link once your order ships.</p></div>
+        </div>
+        <div class="faq-item" data-cat="returns">
+          <button class="faq-question">What if my item doesn't match my space? <span class="faq-icon">+</span></button>
+          <div class="faq-answer"><p>We offer a <strong>14-day hassle-free return policy</strong>. Return items in original, unused condition and packaging for a full refund. Visit our <a href="returns.html" style="color:#f36f21;">Returns page</a> to get started.</p></div>
+        </div>
+        <div class="faq-item" data-cat="orders">
+          <button class="faq-question">How do I track my order? <span class="faq-icon">+</span></button>
+          <div class="faq-answer"><p>After dispatch, a tracking reference will be sent to your email and phone. You can also visit our <a href="track-order.html" style="color:#f36f21;">Track Order page</a> and enter your order reference to see real-time updates.</p></div>
+        </div>
+        <div class="faq-item" data-cat="delivery">
+          <button class="faq-question">Do you ship outside Nigeria? <span class="faq-icon">+</span></button>
+          <div class="faq-answer"><p>We currently deliver to all 36 states within Nigeria and the FCT. For international inquiries, please contact our support team at hello@leezworld.com.</p></div>
+        </div>
+        <div class="faq-item" data-cat="orders">
+          <button class="faq-question">What payment methods do you accept? <span class="faq-icon">+</span></button>
+          <div class="faq-answer"><p>We accept <strong>bank transfers, debit/credit cards and WhatsApp orders</strong>. All transactions are safe and encrypted. Payment confirmation is required before dispatch.</p></div>
+        </div>
+        <div class="faq-item" data-cat="orders">
+          <button class="faq-question">Can I modify my order after placing it? <span class="faq-icon">+</span></button>
+          <div class="faq-answer"><p>Order modifications are possible within <strong>1 hour of placement</strong> before processing begins. Contact us immediately via WhatsApp (+234 81 293 56 364) or email hello@leezworld.com.</p></div>
+        </div>
+        <div class="faq-item" data-cat="returns">
+          <button class="faq-question">What is your return policy? <span class="faq-icon">+</span></button>
+          <div class="faq-answer"><p>Returns are accepted within <strong>14 days of delivery</strong>. Items must be unused, undamaged and in original packaging. Custom and clearance items are non-returnable. See our full <a href="returns.html" style="color:#f36f21;">Returns Policy</a>.</p></div>
+        </div>
+        <div class="faq-item" data-cat="returns">
+          <button class="faq-question">How long does a refund take? <span class="faq-icon">+</span></button>
+          <div class="faq-answer"><p>Once we receive and inspect your returned item, refunds are processed within <strong>5â€“7 business days</strong> to your original payment method or as store credit if preferred.</p></div>
+        </div>
+        <div class="faq-item" data-cat="orders">
+          <button class="faq-question">Do you offer assembly services? <span class="faq-icon">+</span></button>
+          <div class="faq-answer"><p>Yes! Assembly services are available within Lagos for an additional fee starting from â‚¦10,000. Select the assembly option during checkout or contact us to arrange it separately.</p></div>
+        </div>
+        <div class="faq-item" data-cat="orders">
+          <button class="faq-question">Do you offer bulk or corporate orders? <span class="faq-icon">+</span></button>
+          <div class="faq-answer"><p>Absolutely. We offer customised pricing and dedicated account management for bulk and corporate orders. Contact us at hello@leezworld.com with your requirements.</p></div>
+        </div>
+        <div class="faq-item" data-cat="account">
+          <button class="faq-question">How do I create an account? <span class="faq-icon">+</span></button>
+          <div class="faq-answer"><p>Click the user icon in the navigation bar and select "Create account". Registration is free and gives you access to order tracking, wishlists and exclusive member offers.</p></div>
+        </div>
+        <div class="faq-item" data-cat="account">
+          <button class="faq-question">Is my personal information secure? <span class="faq-icon">+</span></button>
+          <div class="faq-answer"><p>Yes. We take your privacy seriously and use industry-standard security practices to protect your data. We never share your personal information with third parties without your consent.</p></div>
+        </div>
+      </div>
+
+      <div class="faq-footer">
+        <p>Still have a question we haven't answered?</p>
+        <a href="contact.html" class="contact-btn">Contact Our Team</a>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <div class="footer-main">
+      <div class="footer-col">
+        <h3>leez <span>world.</span></h3>
+        <p>Making everyday life beautiful since 1991. Premium home decoration for modern Nigerian homes.</p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-facebook"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <a href="product.html?category=living-room">Living Room</a>
+        <a href="product.html?category=bedroom">Bedroom</a>
+        <a href="product.html?category=dining">Dining</a>
+        <a href="product.html?category=office">Office</a>
+        <a href="product.html?category=outdoor">Outdoor</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="about.html">About Us</a>
+        <a href="showroom.html">Showroom</a>
+        <a href="blog.html">Blog</a>
+        <a href="contact.html">Contact</a>
+        <a href="careers.html">Careers</a>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <a href="FAQ.html">FAQ</a>
+        <a href="shipping.html">Shipping Info</a>
+        <a href="returns.html">Returns</a>
+        <a href="track-order.html">Track Order</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact Us</h4>
+        <p><i class="fas fa-map-marker-alt"></i> Funsho Williams, Lagos</p>
+        <p><i class="fas fa-phone"></i> +234 81 293 56 364</p>
+        <p><i class="fas fa-envelope"></i> hello@leezworld.com</p>
+      </div>
+    </div>
+    <div class="newsletter-content">
+      <h2>Subscribe to Our Newsletter</h2>
+      <p>Get exclusive offers, new arrivals and design tips delivered to your inbox</p>
+      <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
+        <input type="email" placeholder="example@email.com" required>
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 1991 Leez World. All rights reserved. | Made with â¤ï¸ in Nigeria</p>
+    </div>
+  </footer>
+
+  <div class="cart-sidebar" id="cart-sidebar">
+    <div class="cart-header"><h3>Your Bag</h3><button id="close-cart">&times;</button></div>
+    <div class="cart-items" id="cart-items"><p class="empty-msg">Your bag is empty.</p></div>
+    <div class="cart-footer">
+      <div class="total"><span>Total:</span><span id="cart-total">â‚¦0.00</span></div>
+      <button class="checkout-btn" onclick="checkout()">Checkout</button>
+    </div>
+  </div>
+  <div class="overlay" id="overlay"></div>
+
+  <script src="script.js"></script>
+  <script>
+    document.querySelectorAll('.faq-question').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var item = this.closest('.faq-item');
+        var isOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item').forEach(function(i) { i.classList.remove('open'); });
+        if (!isOpen) item.classList.add('open');
+      });
+    });
+
+    function filterFaq(cat, btn) {
+      document.querySelectorAll('.faq-cat-btn').forEach(function(b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      document.querySelectorAll('.faq-item').forEach(function(item) {
+        item.style.display = (cat === 'all' || item.dataset.cat === cat) ? '' : 'none';
+        item.classList.remove('open');
+      });
+    }
+  </script>
+</body>
+</html>

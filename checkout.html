@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leez World | Checkout</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- MOBILE OVERLAY -->
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="navbar-top">
+      <div class="logo">
+        <a href="index.html">leez <span>world.</span></a>
+      </div>
+      <div class="nav-icons">
+        <a href="login.html" class="user-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M4 21v-2a4 4 0 0 1 3-3.87"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </a>
+        <a href="wishlist.html" class="wishlist-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+        </a>
+        <div class="cart-trigger" id="cart-btn">
+          <a href="cart.html" class="cart-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <path d="M16 10a4 4 0 0 1-8 0"></path>
+            </svg>
+            <span id="cart-count">0</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+
+    <div class="navbar-bottom">
+      <div class="nav-links" id="navLinks">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="product.html">Shop</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="showroom.html">Showroom</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="FAQ.html">FAQ</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="checkout-container container">
+    <section class="checkout-main">
+      <header class="checkout-header">
+        <h1>Checkout</h1>
+        <p class="muted">Review your details and complete your payment securely with Paystack.</p>
+      </header>
+
+      <div class="checkout-layout">
+        <!-- Customer & delivery details -->
+        <div class="checkout-section">
+          <h2>Customer details</h2>
+          <div class="checkout-form-grid">
+            <div class="form-group">
+              <label for="customerName">Full name</label>
+              <input type="text" id="customerName" placeholder="Enter your full name" required>
+            </div>
+            <div class="form-group">
+              <label for="customerEmail">Email address</label>
+              <input type="email" id="customerEmail" placeholder="example@email.com" required>
+            </div>
+            <div class="form-group">
+              <label for="customerEmail">Email verification (OTP)</label>
+              <button type="button" class="otp-btn otp-btn-secondary" id="send-otp-btn">
+                Send OTP to Email
+              </button>
+            </div>
+            <div class="form-group">
+              <label for="otp-input">Enter OTP</label>
+              <div class="otp-actions">
+                <input
+                  type="text"
+                  id="otp-input"
+                  class="otp-input"
+                  inputmode="numeric"
+                  maxlength="6"
+                  placeholder="6-digit code"
+                >
+                <button type="button" class="otp-btn" id="verify-otp-btn">
+                  Verify OTP
+                </button>
+              </div>
+              <p id="otp-status" class="muted small"></p>
+            </div>
+            <div class="form-group hidden-before-otp" id="checkout-phone-group">
+              <label for="customerPhone">Phone number</label>
+              <input type="tel" id="customerPhone" placeholder="e.g. 0801 234 5678">
+            </div>
+          </div>
+        </div>
+
+        <!-- Order summary (reads from cart total if available) -->
+        <aside class="checkout-summary">
+          <h2>Order summary</h2>
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <span id="summary-subtotal">₦0.00</span>
+          </div>
+          <div class="summary-row">
+            <span>Delivery</span>
+            <span>₦0.00</span>
+          </div>
+          <div class="summary-total">
+            <span>Total</span>
+            <span id="summary-total" data-amount-naira="0">₦0.00</span>
+          </div>
+          <p class="muted small">
+            This checkout is for demo/testing; payments are processed in Paystack test mode and not actual charges.
+          </p>
+        </aside>
+      </div>
+
+      <!-- Payment methods (hidden until OTP verified) -->
+      <div id="checkout-locked-content" class="hidden-before-otp">
+        <section class="checkout-section">
+          <h2>Payment method</h2>
+
+          <div class="payment-methods-toggle">
+            <button type="button" class="payment-tab active" id="payment-method-card">
+              <i class="fa-solid fa-credit-card"></i>
+              <span>Pay with Card (Paystack)</span>
+            </button>
+            <button type="button" class="payment-tab" id="payment-method-bank">
+              <i class="fa-solid fa-building-columns"></i>
+              <span>Bank Transfer (Paystack)</span>
+            </button>
+          </div>
+
+          <div class="payment-panels">
+            <!-- Card panel -->
+            <div class="payment-panel active" id="payment-panel-card">
+              <p class="muted">
+                You’ll be redirected to Paystack’s secure card payment popup to complete your payment.
+              </p>
+              <button class="cta-button" id="pay-button-card">
+                Pay with Card
+              </button>
+            </div>
+
+            <!-- Bank transfer panel -->
+            <div class="payment-panel" id="payment-panel-bank">
+              <p class="muted">
+                Pay via a secure virtual account generated by Paystack. You’ll see bank details in the popup.
+              </p>
+              <button class="cta-button secondary" id="pay-button-bank">
+                Pay via Bank Transfer
+              </button>
+            </div>
+          </div>
+
+          <div id="payment-status" class="payment-status"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+ 
+    <!-- Footer -->
+    <footer>
+        <div class="footer-main">
+            <div class="footer-col">
+                <h3>leez <span>world.</span></h3>
+                <p>Making everyday life beautiful since 1991. Premium home decoration for modern Nigerian homes.</p>
+                     <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Shop</h4>
+                <a href="product.html?category=living-room">Living Room</a>
+                <a href="product.html?category=bedroom">Bedroom</a>
+                <a href="product.html?category=dining">Dining</a>
+                <a href="product.html?category=kitchen">Kitchen</a>
+                <a href="product.html?category=outdoor">Outdoor</a>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <a href="about.html">About Us</a>
+                <a href="showroom.html">Showroom</a>
+                <a href="blog.html">Blog</a>
+                <a href="contact.html">Contact</a>
+                <a href="careers.html">Careers</a>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <a href="faq.html">FAQ</a>
+                <a href="shipping.html">Shipping Info</a>
+                <a href="returns.html">Returns</a>
+                <a href="track-order.html">Track Order</a>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Us</h4>
+                <p><i class="fas fa-map-marker-alt"></i> funsho william,lagos</p>
+                <p><i class="fas fa-phone"></i> +234 81 293 56 364</p>
+                <p><i class="fas fa-envelope"></i> hello@leezworld.com</p>
+            </div>
+        </div>  
+
+        
+    <!-- Newsletter Section -->
+        <div class="newsletter-content">
+            <h2>Subscribe to Our Newsletter</h2>
+            <p>Get exclusive offers, new arrivals and design tips delivered to your inbox</p>
+            <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
+                <input type="email" placeholder="example@email.com" required>
+                <button type="submit">Subscribe</button>
+            </form>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 1991 Leez World. All rights reserved. | Made with ❤️ in Nigeria</p>
+        </div>
+    </footer>
+
+
+  <script src="https://js.paystack.co/v1/inline.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script src="checkout.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Leez World | Dashboard</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- MOBILE OVERLAY -->
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+
+    <!-- NAVBAR -->
+        <nav class="navbar">
+        <div class="navbar-top">
+            <div class="logo">
+                <a href="index.html">leez <span>world.</span></a>
+            </div>
+
+            <div class="nav-icons">
+                <a href="login.html" class="user-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 21v-2a4 4 0 0 0-3-3.87"></path>
+                        <path d="M4 21v-2a4 4 0 0 1 3-3.87"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                </a>
+                <a href="wishlist.html" class="wishlist-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                    </svg>
+                </a>
+                <div class="cart-trigger" id="cart-btn">
+                    <a href="cart.html" class="cart-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                            <path d="M16 10a4 4 0 0 1-8 0"></path>
+                        </svg>
+                        <span id="cart-count">0</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+
+        <div class="navbar-bottom">
+            <div class="nav-links" id="navLinks">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="product.html">Shop</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="showroom.html">Showroom</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="FAQ.html">FAQ</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+  <header class="dashboard-hero">
+    <div class="container">
+      <h1>Your Account</h1>
+      <p class="muted">View your orders, saved items and account details.</p>
+    </div>
+  </header>
+
+  <main class="dashboard container">
+    <aside class="dashboard-sidebar">
+      <div class="card profile-card">
+        <img class="profile-img" src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png" alt="Profile avatar">
+        <h3 class="dash-name">Jane Doe</h3>
+        <p class="muted dash-email">Premium member</p>
+      </div>
+
+      <div class="card quick-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#">Orders</a></li>
+          <li><a href="#">Saved Items</a></li>
+          <li><a href="#">Messages</a></li>
+          <li><a href="#">Addresses</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <section class="dashboard-main">
+      <div class="stats-grid">
+        <div class="stat card"><h3>8</h3><p>Orders</p></div>
+        <div class="stat card"><h3>5</h3><p>Saved</p></div>
+        <div class="stat card"><h3>2</h3><p>Messages</p></div>
+        <div class="stat card"><h3>₦2.4M</h3><p>Lifetime Spend</p></div>
+      </div>
+
+      <div class="card recent-orders">
+        <h3>Recent Orders</h3>
+        <div class="orders-list">
+          <div class="order-item">
+            <img src="https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&w=100" alt="order">
+            <div><strong>Antalya Sofa</strong><div class="muted">#1023 • Delivered</div></div>
+            <div class="order-amount">₦8,800,000</div>
+          </div>
+          <div class="order-item">
+            <img src="https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&w=100" alt="order">
+            <div><strong>Palermo Dining</strong><div class="muted">#1009 • Shipped</div></div>
+            <div class="order-amount">₦7,050,888</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card recommendations">
+        <h3>Recommended for you</h3>
+        <div class="rec-grid">
+          <div class="rec-card"><img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?q=80&w=800&auto=format&fit=crop" alt="prod"><p>Armchair</p></div>
+          <div class="rec-card"><img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?q=80&w=800&auto=format&fit=crop" alt="prod"><p>Coffee Table</p></div>
+          <div class="rec-card"><img src="https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?q=80&w=800&auto=format&fit=crop" alt="prod"><p>Rug</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-main">
+            <div class="footer-col">
+                <h3>leez <span>world.</span></h3>
+                <p>Making everyday life beautiful since 1991. Premium home decoration for modern Nigerian homes.</p>
+                     <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Shop</h4>
+                <a href="product.html?category=living-room">Living Room</a>
+                <a href="product.html?category=bedroom">Bedroom</a>
+                <a href="product.html?category=dining">Dining</a>
+                <a href="product.html?category=kitchen">Kitchen</a>
+                <a href="product.html?category=outdoor">Outdoor</a>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <a href="about.html">About Us</a>
+                <a href="showroom.html">Showroom</a>
+                <a href="blog.html">Blog</a>
+                <a href="contact.html">Contact</a>
+                <a href="careers.html">Careers</a>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <a href="faq.html">FAQ</a>
+                <a href="shipping.html">Shipping Info</a>
+                <a href="returns.html">Returns</a>
+                <a href="track-order.html">Track Order</a>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Us</h4>
+                <p><i class="fas fa-map-marker-alt"></i> funsho william,lagos</p>
+                <p><i class="fas fa-phone"></i> +234 81 293 56 364</p>
+                <p><i class="fas fa-envelope"></i> hello@leezworld.com</p>
+            </div>
+        </div>  
+
+        
+    <!-- Newsletter Section -->
+        <div class="newsletter-content">
+            <h2>Subscribe to Our Newsletter</h2>
+            <p>Get exclusive offers, new arrivals and design tips delivered to your inbox</p>
+            <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
+                <input type="email" placeholder="example@email.com" required>
+                <button type="submit">Subscribe</button>
+            </form>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 1991 Leez World. All rights reserved. | Made with ❤️ in Nigeria</p>
+        </div>
+    </footer>
+
+
+     <!-- Shopping Cart Sidebar -->
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h3>Your Bag</h3>
+            <button id="close-cart">&times;</button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <p class="empty-msg">Your bag is empty.</p>
+        </div>
+        <div class="cart-footer">
+            <div class="total">
+                <span>Total:</span>
+                <span id="cart-total">₦0.00</span>
+            </div>
+            <button class="checkout-btn" onclick="checkout()">Checkout</button>
+        </div>
+    </div>
+    <div class="overlay" id="overlay"></div>
+
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      var user = _getCurrentUser();
+      if (!user) { window.location.href = 'login.html'; return; }
+
+      document.querySelector('.profile-card h3').textContent = user.name;
+      document.querySelector('.profile-card .muted').textContent = user.email;
+
+      var orders = [];
+      try { orders = JSON.parse(localStorage.getItem('lw_orders') || '[]'); } catch(e) {}
+
+      var wl = [];
+      try { wl = JSON.parse(localStorage.getItem('leezWishlist') || '[]'); } catch(e) {}
+
+      var totalSpend = orders.reduce(function(s, o) { return s + (o.total || 0); }, 0);
+
+      document.querySelector('.stat:nth-child(1) h3').textContent = orders.length;
+      document.querySelector('.stat:nth-child(2) h3').textContent = wl.length;
+      document.querySelector('.stat:nth-child(4) h3').textContent = totalSpend > 0 ? formatNaira(totalSpend) : '₦0';
+
+      var ordersList = document.querySelector('.orders-list');
+      if (orders.length === 0) {
+        ordersList.innerHTML = '<p style="color:#999;text-align:center;padding:24px;">No orders yet. <a href="product.html" style="color:#f36f21;">Start shopping</a></p>';
+      } else {
+        ordersList.innerHTML = orders.slice(0, 5).map(function(order) {
+          var elapsed = Date.now() - new Date(order.date).getTime();
+          var hours = elapsed / 3600000;
+          var status = hours < 2 ? 'Pending' : hours < 24 ? 'Processing' : hours < 72 ? 'Shipped' : 'Delivered';
+          var firstItem = order.items && order.items[0];
+          var img = firstItem ? firstItem.image : 'https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&w=100';
+          var name = firstItem ? firstItem.name : 'Order';
+          if (order.items && order.items.length > 1) name += ' +' + (order.items.length - 1) + ' more';
+          return '<div class="order-item"><img src="' + img + '" alt="order" onerror="this.src=\'https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&w=100\'"><div><strong>' + name + '</strong><div class="muted">' + order.ref + ' &bull; ' + status + '</div></div><div class="order-amount">' + formatNaira(order.total) + '</div></div>';
+        }).join('');
+      }
+    });
+  </script>
+</body>
+</html>

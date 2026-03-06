@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leez World | Home Decor</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+
+    <!-- NAVBAR -->
+        <nav class="navbar">
+        <div class="navbar-top">
+            <div class="logo">
+                <a href="index.html">leez <span>world.</span></a>
+            </div>
+
+            <div class="nav-icons">
+                <a href="login.html" class="user-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 21v-2a4 4 0 0 0-3-3.87"></path>
+                        <path d="M4 21v-2a4 4 0 0 1 3-3.87"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                </a>
+                <a href="wishlist.html" class="wishlist-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                    </svg>
+                </a>
+                <button class="header-search-toggle" id="headerSearchToggle" aria-label="Search">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </button>
+                <div class="cart-trigger" id="cart-btn">
+                    <a href="cart.html" class="cart-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                            <path d="M16 10a4 4 0 0 1-8 0"></path>
+                        </svg>
+                        <span id="cart-count">0</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+
+        <div class="navbar-bottom">
+            <div class="nav-links" id="navLinks">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="product.html">Shop</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="showroom.html">Showroom</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="FAQ.html">FAQ</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HEADER SEARCH PANEL -->
+    <div class="header-search-panel" id="headerSearchPanel">
+        <div class="header-search-panel-inner">
+            <div class="header-search-panel-input-row">
+                <div class="header-search-panel-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </div>
+                <input
+                    type="text"
+                    id="headerPanelInput"
+                    class="header-search-input"
+                    placeholder="Search products by name, category, material..."
+                    autocomplete="off"
+                >
+                <button type="button" class="header-search-close" id="headerPanelClose" aria-label="Close search">
+                    &times;
+                </button>
+            </div>
+            <ul class="header-search-dropdown header-search-panel-results" id="headerPanelResults"></ul>
+        </div>
+    </div>
+
+    <!-- HERO SECTION -->
+    <header class="hero" id="home">
+        <!-- Background slides using existing images -->
+        <div class="hero-bg active"
+            style="background-image: url('https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=2000&auto=format&fit=crop');">
+        </div>
+        <div class="hero-bg"
+            style="background-image: url('https://images.unsplash.com/photo-1567016432779-094069958ea5?q=80&w=800&auto=format&fit=crop');">
+        </div>
+        <div class="hero-bg"
+            style="background-image: url('https://images.unsplash.com/photo-1595515106969-1ce29566ff1c?q=80&w=800&auto=format&fit=crop');">
+        </div>
+        <div class="hero-bg"
+            style="background-image: url('https://images.unsplash.com/photo-1544457070-4cd773b4d71e?q=80&w=800&auto=format&fit=crop');">
+        </div>
+
+        <!-- Overlay content (same text for each slide) -->
+        <div class="hero-overlay">
+            <div class="hero-content active">
+                <h1 class="hero-title">Luxury Living<br>Redefined For<br>Modern Homes</h1>
+                <p class="hero-subtitle">Experience comfort with our premium sofa collection</p>
+            </div>
+            <div class="hero-content">
+                <h1 class="hero-title">Luxury Living<br>Redefined For<br>Modern Homes</h1>
+                <p class="hero-subtitle">Experience comfort with our premium sofa collection</p>
+            </div>
+            <div class="hero-content">
+                <h1 class="hero-title">Luxury Living<br>Redefined For<br>Modern Homes</h1>
+                <p class="hero-subtitle">Experience comfort with our premium sofa collection</p>
+            </div>
+            <div class="hero-content">
+                <h1 class="hero-title">Luxury Living<br>Redefined For<br>Modern Homes</h1>
+                <p class="hero-subtitle">Experience comfort with our premium sofa collection</p>
+            </div>
+        </div>
+
+        <!-- Carousel navigation -->
+        <button class="hero-nav hero-nav-prev" type="button" aria-label="Previous slide" onclick="prevSlide()">
+            <i class="fas fa-angle-left"></i>
+        </button>
+        <button class="hero-nav hero-nav-next" type="button" aria-label="Next slide" onclick="nextSlide()">
+            <i class="fas fa-angle-right"></i>
+        </button>
+
+        <!-- Slider dots -->
+        <div class="slider-dots">
+            <span class="dot active" onclick="goToSlide(0)"></span>
+            <span class="dot" onclick="goToSlide(1)"></span>
+            <span class="dot" onclick="goToSlide(2)"></span>
+            <span class="dot" onclick="goToSlide(3)"></span>
+        </div>
+    </header>
+
+    <!-- COLLECTIONS SECTION -->
+    <section class="collections">
+        <div class="container">
+            <span class="sub-title">FURNITURE COLLECTIONS</span>
+            <h2 class="main-title">Explore, get inspired and shop by room</h2>
+            <p class="tagline">Experience luxury living today with Leez World!</p>
+
+            <div class="icon-grid">
+                <a href="product.html?category=dining" class="icon-item">
+                    <i class="fa-solid fa-chair"></i>
+                    <p>Dining Chairs</p>
+                </a>
+                <a href="product.html?category=living-room" class="icon-item">
+                    <i class="fa-solid fa-circle-notch"></i>
+                    <p>Center Tables</p>
+                </a>
+                <a href="product.html?category=office" class="icon-item">
+                    <i class="fa-solid fa-briefcase"></i>
+                    <p>Office Table</p>
+                </a>
+                <a href="product.html?category=living-room" class="icon-item">
+                    <i class="fa-solid fa-tv"></i>
+                    <p>TV Stands</p>
+                </a>
+                <a href="product.html?category=living-room" class="icon-item">
+                    <i class="fa-solid fa-couch"></i>
+                    <p>Complementary</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: PROMO PRODUCTS -->
+    <section class="promo-section">
+        <div class="container">
+            <h2 class="section-heading">Promo Products</h2>
+            
+            <div class="product-grid">
+                <!-- Product 1 -->
+                <div class="promo-card" onclick="openPromoDetail(this)" style="cursor:pointer;">
+                    <div class="img-box">
+                        <span class="discount-badge">-40%</span>
+                        <img src="https://images.pexels.com/photos/6492403/pexels-photo-6492403.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Sofa Set">
+                    </div>
+                    <div class="card-info">
+                        <h3>Antalya Sofa Set</h3>
+                        <div class="price-row">
+                            <div class="prices">
+                                <span class="old-price">₦18,000,000</span>
+                                <span class="new-price">₦8,800,000</span>
+                            </div>
+                            <a href="https://wa.me/2340000000" class="whatsapp-btn" onclick="event.stopPropagation()">
+                                <i class="fab fa-whatsapp"></i> ORDER
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="promo-card" onclick="openPromoDetail(this)" style="cursor:pointer;">
+                    <div class="img-box">
+                        <span class="discount-badge">-40%</span>
+                        <img src="https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Dining Set">
+                    </div>
+                    <div class="card-info">
+                        <h3>Palermo Dining Set</h3>
+                        <div class="price-row">
+                            <div class="prices">
+                                <span class="old-price">₦11,751,480</span>
+                                <span class="new-price">₦7,050,888</span>
+                            </div>
+                            <a href="https://wa.me/2348129356364" class="whatsapp-btn" onclick="event.stopPropagation()">
+                                <i class="fab fa-whatsapp"></i> ORDER
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="promo-card" onclick="openPromoDetail(this)" style="cursor:pointer;">
+                    <div class="img-box">
+                        <span class="discount-badge">-40%</span>
+                        <img src="https://images.pexels.com/photos/3144580/pexels-photo-3144580.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Jenga Set">
+                    </div>
+                    <div class="card-info">
+                        <h3>Jenga Dining Set</h3>
+                        <div class="price-row">
+                            <div class="prices">
+                                <span class="old-price">₦9,241,440</span>
+                                <span class="new-price">₦5,544,864</span>
+                            </div>
+                            <a href="https://wa.me/2348129356364" class="whatsapp-btn" onclick="event.stopPropagation()">
+                                <i class="fab fa-whatsapp"></i> ORDER
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+
+                 <!-- Product 4 -->
+                <div class="promo-card" onclick="openPromoDetail(this)" style="cursor:pointer;">
+                    <div class="img-box">
+                        <span class="discount-badge">-40%</span>
+                        <img src="https://images.pexels.com/photos/6782351/pexels-photo-6782351.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Jenga Set">
+                    </div>
+                    <div class="card-info">
+                        <h3>bentley Dining Set</h3>
+                        <div class="price-row">
+                            <div class="prices">
+                                <span class="old-price">₦9,241,440</span>
+                                <span class="new-price">₦5,544,864</span>
+                            </div>
+                            <a href="https://wa.me/2348129356364" class="whatsapp-btn" onclick="event.stopPropagation()">
+                                <i class="fab fa-whatsapp"></i> ORDER
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                 <!-- Product 5 -->
+                <div class="promo-card" onclick="openPromoDetail(this)" style="cursor:pointer;">
+                    <div class="img-box">
+                        <span class="discount-badge">-40%</span>
+                        <img src="https://images.pexels.com/photos/6489118/pexels-photo-6489118.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Jenga Set">
+                    </div>
+                    <div class="card-info">
+                        <h3>istanbul Dining Set</h3>
+                        <div class="price-row">
+                            <div class="prices">
+                                <span class="old-price">₦9,241,440</span>
+                                <span class="new-price">₦5,544,864</span>
+                            </div>
+                            <a href="#whatsapp" class="whatsapp-btn" onclick="event.stopPropagation()">
+                                <i class="fab fa-whatsapp"></i> ORDER
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                    <!-- Product 6 -->
+                <div class="promo-card" onclick="openPromoDetail(this)" style="cursor:pointer;">
+                    <div class="img-box">
+                        <span class="discount-badge">-40%</span>
+                        <img src="https://images.pexels.com/photos/6489117/pexels-photo-6489117.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Classic Dining Set">
+                    </div>
+                    <div class="card-info">
+                        <h3>Classic Set</h3>
+                        <div class="price-row">
+                            <div class="prices">
+                                <span class="old-price">₦9,241,440</span>
+                                <span class="new-price">₦5,544,864</span>
+                            </div>
+                            <a href="https://wa.me/2348129356364" class="whatsapp-btn" onclick="event.stopPropagation()">
+                                <i class="fab fa-whatsapp"></i> ORDER
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                    <!-- Product 7 -->
+                <div class="promo-card" onclick="openPromoDetail(this)" style="cursor:pointer;">
+                    <div class="img-box">
+                        <span class="discount-badge">-40%</span>
+                        <img src="https://images.pexels.com/photos/6782351/pexels-photo-6782351.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Jenga Set">
+                    </div>
+                    <div class="card-info">
+                        <h3>bento  Set</h3>
+                        <div class="price-row">
+                            <div class="prices">
+                                <span class="old-price">₦9,241,440</span>
+                                <span class="new-price">₦5,544,864</span>
+                            </div>
+                            <a href="https://wa.me/2348129356364" class="whatsapp-btn" onclick="event.stopPropagation()">
+                                <i class="fab fa-whatsapp"></i> ORDER
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                    <!-- Product 8 -->
+            <div class="promo-card" onclick="openPromoDetail(this)" style="cursor:pointer;">
+                    <div class="img-box">
+                        <span class="discount-badge">-40%</span>
+                        <img src="https://images.pexels.com/photos/3659683/pexels-photo-3659683.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Jenga Set">
+                    </div>
+                    <div class="card-info">
+                        <h3>athena Dining Set</h3>
+                        <div class="price-row">
+                            <div class="prices">
+                                <span class="old-price">₦9,241,440</span>
+                                <span class="new-price">₦5,544,864</span>
+                            </div>
+                            <a href="https://wa.me/2348129356364" class="whatsapp-btn" onclick="event.stopPropagation()">
+                                <i class="fab fa-whatsapp"></i> ORDER
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                    <!-- Product 9 -->
+                <div class="promo-card" onclick="openPromoDetail(this)" style="cursor:pointer;">
+                    <div class="img-box">
+                        <span class="discount-badge">-40%</span>
+                        <img src="https://images.pexels.com/photos/1112598/pexels-photo-1112598.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Jenga Set">
+                    </div>
+                    <div class="card-info">
+                        <h3>Modern Dining Set</h3>
+                        <div class="price-row">
+                            <div class="prices">
+                                <span class="old-price">₦9,241,440</span>
+                                <span class="new-price">₦5,544,864</span>
+                            </div>
+                            <a href="https://wa.me/2348129356364" class="whatsapp-btn" onclick="event.stopPropagation()">
+                                <i class="fab fa-whatsapp"></i> ORDER
+                            </a>
+                        </div>
+                    </div>
+                </div>
+               
+                   <!-- product 10 -->
+                  <div class="promo-card" onclick="openPromoDetail(this)" style="cursor:pointer;">
+                    <div class="img-box">
+                        <span class="discount-badge">-40%</span>
+                        <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=2000&auto=format&fit=crop" alt="vintage set">
+                    </div>
+                    <div class="card-info">
+                        <h3>Modern Dining Set</h3>
+                        <div class="price-row">
+                            <div class="prices">
+                                <span class="old-price">₦14,241,440</span>
+                                <span class="new-price">₦5,544,864</span>
+                            </div>
+                            <a href="https://wa.me/2348129356364" class="whatsapp-btn" onclick="event.stopPropagation()">
+                                <i class="fab fa-whatsapp"></i> ORDER
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                  <!-- product 11 -->
+                  <div class="promo-card" onclick="openPromoDetail(this)" style="cursor:pointer;">
+                    <div class="img-box">
+                        <span class="discount-badge">-40%</span>
+                        <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=2000&auto=format&fit=crop" alt="bentley set">
+                    </div>
+                    <div class="card-info">
+                        <h3>Modern Dining Set</h3>
+                        <div class="price-row">
+                            <div class="prices">
+                                <span class="old-price">₦11,241,440</span>
+                                <span class="new-price">₦6,544,864</span>
+                            </div>
+                            <a href="https://wa.me/2348129356364" class="whatsapp-btn" onclick="event.stopPropagation()">
+                                <i class="fab fa-whatsapp"></i> ORDER
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                  <!-- product 12 -->
+                  <div class="promo-card" onclick="openPromoDetail(this)" style="cursor:pointer;">
+                    <div class="img-box">
+                        <span class="discount-badge">-40%</span>
+                        <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=2000&auto=format&fit=crop" alt="vento set">
+                    </div>
+                    <div class="card-info">
+                        <h3>Modern livingroom Set</h3>
+                        <div class="price-row">
+                            <div class="prices">
+                                <span class="old-price">₦13,241,440</span>
+                                <span class="new-price">₦6,544,864</span>
+                            </div>
+                            <a href="https://wa.me/2348129356364" class="whatsapp-btn" onclick="event.stopPropagation()">
+                                <i class="fab fa-whatsapp"></i> ORDER
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                  </div>
+            </div>
+        </div>
+    </section>
+     <!-- 4. Category Banners  -->
+    <section id="categories" class="section-padding">
+        <div class="container">
+            <div class="category-grid">
+                <div class="cat-item large">
+                    <img src="https://images.unsplash.com/photo-1567016432779-094069958ea5?q=80&w=800&auto=format&fit=crop" alt="Living Room">
+                    <div class="cat-overlay">
+                        <h3>Living Room</h3>
+                        <a href="#">Shop Now <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="cat-column">
+                    <div class="cat-item small">
+                        <img src="https://images.unsplash.com/photo-1595515106969-1ce29566ff1c?q=80&w=800&auto=format&fit=crop" alt="Bedroom">
+                        <div class="cat-overlay">
+                            <h3>Bedroom Sets</h3>
+                            <a href="#">Shop Now <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    <div class="cat-item small">
+                        <img src="https://images.unsplash.com/photo-1544457070-4cd773b4d71e?q=80&w=800&auto=format&fit=crop" alt="Dining">
+                        <div class="cat-overlay">
+                            <h3>Dining Room</h3>
+                            <a href="#">Shop Now <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="view-all-container">
+                <a href="product.html" class="view-all-btn">View All Products <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- Why Choose Us Section -->
+    <section class="features-section">
+        <div class="section-header section-header--centered">
+            <p class="features-eyebrow">Why Choose Leez World</p>
+            <h2 class="features-title">We craft lasting comfort in every piece.</h2>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon" aria-hidden="true">
+                    <i class="fas fa-truck"></i>
+                </div>
+                <h3>Free Delivery</h3>
+                <p>Free shipping on all orders above ₦100,000 within Lagos.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon" aria-hidden="true">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3>Quality Guarantee</h3>
+                <p>2-year warranty on all Leez World furniture items.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon" aria-hidden="true">
+                    <i class="fas fa-undo"></i>
+                </div>
+                <h3>Easy Returns</h3>
+                <p>30-day, hassle-free return policy.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon" aria-hidden="true">
+                    <i class="fas fa-headset"></i>
+                </div>
+                <h3>24/7 Support</h3>
+                <p>Round-the-clock customer assistance, whenever you need us.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- New Arrivals Section -->
+    <section class="new-arrivals-section">
+        <div class="section-header">
+            <h2>New Arrivals</h2>
+            <p>Fresh designs just landed</p>
+        </div>
+        
+        <div class="product-grid" id="homeProductGrid">
+            <!-- Products will be injected by JavaScript -->
+        </div>
+
+            
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section">
+        <div class="section-header">
+            <h2>What Our Customers Say</h2>
+            <p>Real experiences from real customers</p>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p>"The quality of furniture from Leez World is unmatched. My living room has never looked better!"</p>
+                <div class="testimonial-author">
+                    <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png" alt="Customer">
+                    <div>
+                        <h4>Mrs. Adaeze O.</h4>
+                        <span>Lagos, Nigeria</span>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p>"Fast delivery and excellent customer service. The dining set exceeded my expectations!"</p>
+                <div class="testimonial-author">
+                    <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png" alt="Customer">
+                    <div>
+                        <h4>Mr. Chukwudi E.</h4>
+                        <span>Abuja, Nigeria</span>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p>"Premium quality at reasonable prices. I've furnished my entire home with Leez World products."</p>
+                <div class="testimonial-author">
+                    <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png" alt="Customer">
+                    <div>
+                        <h4>Mrs. Funke A.</h4>
+                        <span>Port Harcourt, Nigeria</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-main">
+            <div class="footer-col">
+                <h3>leez <span>world.</span></h3>
+                <p>Making everyday life beautiful since 1991. Premium home decoration for modern Nigerian homes.</p>
+                     <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Shop</h4>
+                <a href="product.html?category=living-room">Living Room</a>
+                <a href="product.html?category=bedroom">Bedroom</a>
+                <a href="product.html?category=dining">Dining</a>
+                <a href="product.html?category=kitchen">Kitchen</a>
+                <a href="product.html?category=outdoor">Outdoor</a>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <a href="about.html">About Us</a>
+                <a href="showroom.html">Showroom</a>
+                <a href="blog.html">Blog</a>
+                <a href="contact.html">Contact</a>
+                <a href="careers.html">Careers</a>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <a href="faq.html">FAQ</a>
+                <a href="shipping.html">Shipping Info</a>
+                <a href="returns.html">Returns</a>
+                <a href="track-order.html">Track Order</a>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Us</h4>
+                <p><i class="fas fa-map-marker-alt"></i> funsho william,lagos</p>
+                <p><i class="fas fa-phone"></i> +234 81 293 56 364</p>
+                <p><i class="fas fa-envelope"></i> hello@leezworld.com</p>
+            </div>
+        </div>  
+
+        
+    <!-- Newsletter Section -->
+        <div class="newsletter-content">
+            <h2>Subscribe to Our Newsletter</h2>
+            <p>Get exclusive offers, new arrivals and design tips delivered to your inbox</p>
+            <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
+                <input type="email" placeholder="example@email.com" required>
+                <button type="submit">Subscribe</button>
+            </form>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 1991 Leez World. All rights reserved. | Made with ❤️ in Nigeria</p>
+        </div>
+    </footer>
+
+     <!-- Shopping Cart Sidebar -->
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h3>Your Bag</h3>
+            <button id="close-cart">&times;</button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <p class="empty-msg">Your bag is empty.</p>
+        </div>
+        <div class="cart-footer">
+            <div class="total">
+                <span>Total:</span>
+                <span id="cart-total">₦0.00</span>
+            </div>
+            <button class="checkout-btn" onclick="checkout()">Checkout</button>
+        </div>
+    </div>
+    <div class="overlay" id="overlay"></div>
+
+    <!-- HOME PRODUCT DETAIL MODAL -->
+    <div class="home-modal" id="homeProductModal" onclick="closeHomeProductDetail()">
+        <div class="home-modal-content" onclick="event.stopPropagation()">
+            <button class="home-modal-close" onclick="closeHomeProductDetail()">&times;</button>
+            <div class="home-modal-body" id="homeModalBody"></div>
+        </div>
+    </div>
+
+     <!-- SEARCH OVERLAY -->
+    <div class="search-overlay" id="searchOverlay">
+      <div class="search-overlay-content">
+        <button class="search-close-btn" id="searchCloseBtn">&times;</button>
+        
+        <div class="search-input-wrapper">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input 
+            type="text" 
+            id="overlaySearchInput" 
+            class="search-overlay-input" 
+            placeholder="Search products by name, category, material..." 
+            autocomplete="off"
+          >
+        </div>
+
+        <div class="search-results-container" id="searchResultsContainer">
+          <div class="search-suggestions">
+            <h3>Popular Searches</h3>
+            <div class="suggestion-tags">
+              <span class="suggestion-tag" onclick="searchByTag(this)">Sofa</span>
+              <span class="suggestion-tag" onclick="searchByTag(this)">Bed Frame</span>
+              <span class="suggestion-tag" onclick="searchByTag(this)">Dining Table</span>
+              <span class="suggestion-tag" onclick="searchByTag(this)">Office Chair</span>
+              <span class="suggestion-tag" onclick="searchByTag(this)">Decor</span>
+              <span class="suggestion-tag" onclick="searchByTag(this)">Mirror</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="search-results-grid" id="searchResultsGrid"></div>
+      </div>
+    </div>
+
+
+    <script src="script.js"></script>
+</body>
+</html>

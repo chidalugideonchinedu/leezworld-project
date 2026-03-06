@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leez World | E-Catalog</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+        <nav class="navbar">
+        <div class="navbar-top">
+            <div class="logo">
+                <a href="index.html">leez <span>world.</span></a>
+            </div>
+
+            <div class="nav-icons">
+                <a href="login.html" class="user-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 21v-2a4 4 0 0 0-3-3.87"></path>
+                        <path d="M4 21v-2a4 4 0 0 1 3-3.87"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                </a>
+                <a href="wishlist.html" class="wishlist-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                    </svg>
+                </a>
+                <div class="cart-trigger" id="cart-btn">
+                    <a href="cart.html" class="cart-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                            <path d="M16 10a4 4 0 0 1-8 0"></path>
+                        </svg>
+                        <span id="cart-count">0</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+
+        <div class="navbar-bottom">
+            <div class="nav-links" id="navLinks">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="product.html">Shop</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="showroom.html">Showroom</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="FAQ.html">FAQ</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="catalog-hero">
+        <div class="hero-inner">
+            <img id="heroSlide" class="hero-slide" src="https://images.unsplash.com/photo-1505691723518-36a0a1f1f6c7?q=80&w=1600&auto=format&fit=crop" alt="Hero slide">
+            <div class="hero-copy">
+                <h1>E‑Catalog — Curated Home Decor</h1>
+                <p>Browse curated pieces for every room — prices shown in NGN (₦).</p>
+                <a href="#productsGrid" class="cta-button">Browse Items</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container products-main">
+        <div class="products-header">
+            <div class="results-count"><span id="productCount"></span> Items</div>
+            <div class="view-sort">
+                <div class="view-options">
+                    <button class="view-btn active" onclick="setView('grid')"><i class="fas fa-th"></i></button>
+                    <button class="view-btn" onclick="setView('list')"><i class="fas fa-list"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <div class="products-grid" id="productsGrid"></div>
+
+        <div class="load-more"><button id="loadMoreBtn" onclick="loadMore()">Load More</button></div>
+    </main>
+
+    <footer>
+        <div class="footer-main">
+            <div class="footer-col">
+                <h3>leez <span>world.</span></h3>
+                <p>Making everyday life beautiful since 1991.</p>
+            </div>
+            <div class="footer-col"><h4>Shop</h4><a href="product.html">Shop All</a></div>
+            <div class="footer-col"><h4>Company</h4><a href="showroom.html">Showroom</a></div>
+            <div class="footer-col"><h4>Support</h4><a href="FAQ.html">FAQ</a></div>
+            <div class="footer-col"><h4>Contact</h4><p>hello@leezworld.com</p></div>
+        </div>
+        <div class="footer-bottom"><p>&copy; 1991 Leez World</p></div>
+    </footer>
+
+    <div class="overlay" id="overlay"></div>
+
+    <script>
+    // generate a large catalog of decor images with NGN prices
+    (function(){
+        const grid = document.getElementById('productsGrid');
+        const countEl = document.getElementById('productCount');
+        const total = 120; // number of items
+        const baseImages = [
+            'https://images.unsplash.com/photo-1549187774-b4b3a1b1d9c6',
+            'https://images.unsplash.com/photo-1505691723518-36a0a1f1f6c7',
+            'https://images.unsplash.com/photo-1524758631624-e2822e304c36',
+            'https://images.unsplash.com/photo-1524758631624-e2822e304c37',
+            'https://images.unsplash.com/photo-1519710164239-da123dc03ef4',
+            'https://images.unsplash.com/photo-1524758631624-1a2b3c4d5e6f',
+            'https://images.unsplash.com/photo-1493666438817-866a91353ca9',
+            'https://images.unsplash.com/photo-1505691723520-abc123abcd45',
+            'https://images.unsplash.com/photo-1549189990-0f4b2d0b3c7b',
+            'https://images.unsplash.com/photo-1533777324565-a040eb52fac2',
+            'https://images.unsplash.com/photo-1493666438818-abcdef123456',
+            'https://images.unsplash.com/photo-1519710164239-ffffffffffff'
+        ];
+
+        function randPrice(){
+            const choices = [3500,4500,6500,7999,12000,15000,22000,35000,48000,75000,120000,150000];
+            return '₦' + choices[Math.floor(Math.random()*choices.length)].toLocaleString();
+        }
+
+        function cardHTML(i){
+            const name = ['Accent Vase','Cushion Set','Wooden Tray','Wall Art','Table Lamp','Throw Blanket','Decorative Mirror','Planter','Rug','Pendant Light'][i % 10];
+            return `\n<div class="product-card">\n  <div class="product-info">\n    <h4>${name} ${i+1}</h4>\n    <p class="price">${randPrice()}</p>\n  </div>\n</div>`;
+        }
+
+        let rendered = 0; const batch = 24;
+        function renderMore(){
+            const end = Math.min(total, rendered + batch);
+            let html = '';
+            for(let i = rendered; i < end; i++) html += cardHTML(i);
+            grid.insertAdjacentHTML('beforeend', html);
+            rendered = end; countEl.textContent = rendered;
+            if(rendered >= total) document.getElementById('loadMoreBtn').style.display = 'none';
+        }
+
+        window.loadMore = renderMore;
+        window.setView = function(v){ document.getElementById('productsGrid').className = v === 'list' ? 'products-grid list' : 'products-grid'; };
+
+        const style = document.createElement('style');
+        style.textContent = `
+        .catalog-hero{padding:80px 0;background-color:#222;position:relative;color:#fff;overflow:hidden}
+        .catalog-hero .hero-inner{background:linear-gradient(90deg,rgba(0,0,0,0.35),rgba(0,0,0,0.05));padding:60px 0;position:relative}
+        .hero-slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:1;transition:opacity .9s ease}
+        .catalog-hero .hero-copy{max-width:980px;margin:0 auto;padding:40px 20px;position:relative;z-index:2}
+        .catalog-hero h1{font-size:2.6rem;margin-bottom:8px}
+        .catalog-hero p{opacity:0.95;margin-bottom:14px}
+        .catalog-hero .cta-button{background:var(--primary-orange);color:#fff;padding:12px 22px;border-radius:30px;text-decoration:none}
+        .products-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding:24px 0}
+        .product-card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,0.06);min-height:88px;display:flex;align-items:center}
+        .product-info{padding:12px;width:100%}
+        .product-info h4{font-size:14px;margin:0 0 6px}
+        .product-info .price{color:var(--primary-orange);font-weight:700}
+        .products-grid.list{grid-template-columns:1fr;}
+        @media(max-width:980px){.products-grid{grid-template-columns:repeat(2,1fr)}}
+        @media(max-width:560px){.products-grid{grid-template-columns:1fr}}
+        `;
+        document.head.appendChild(style);
+
+        // hero slideshow
+        const heroEl = document.getElementById('heroSlide');
+        const heroImgs = baseImages.map((u,i)=> u + '?q=80&w=1600&auto=format&fit=crop&ixid=hero' + i);
+        let hIndex = 0;
+        function nextHero(){
+            hIndex = (hIndex + 1) % heroImgs.length;
+            const nextSrc = heroImgs[hIndex];
+            // fade out/in
+            heroEl.style.opacity = 0;
+            setTimeout(()=>{ heroEl.src = nextSrc; heroEl.style.opacity = 1; }, 700);
+        }
+        if(heroImgs.length > 0){ setInterval(nextHero, 4000); }
+
+        renderMore();
+    })();
+    </script>
+</body>
+</html>

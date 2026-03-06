@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart & Checkout | Leez World</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .cart-page { padding: 60px 0; min-height: 60vh; }
+    .cart-page-grid { display: grid; grid-template-columns: 1fr 380px; gap: 40px; align-items: start; }
+    .cart-page-title { font-size: 2rem; font-weight: 800; margin-bottom: 8px; }
+    .cart-page-subtitle { color: #999; font-size: 14px; margin-bottom: 32px; }
+    .cart-table { width: 100%; border-collapse: collapse; }
+    .cart-table th { text-align: left; padding: 14px 16px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #999; border-bottom: 2px solid #f0f0f0; }
+    .cart-table td { padding: 20px 16px; border-bottom: 1px solid #f5f5f5; vertical-align: middle; }
+    .cart-product-cell { display: flex; align-items: center; gap: 16px; }
+    .cart-product-cell img { width: 80px; height: 80px; object-fit: cover; border-radius: 10px; flex-shrink: 0; }
+    .cart-product-cell h4 { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+    .cart-product-cell p { font-size: 12px; color: #999; }
+    .qty-control { display: flex; align-items: center; gap: 10px; }
+    .qty-control button { width: 30px; height: 30px; border: 1px solid #e0e0e0; background: #f9f9f9; border-radius: 6px; cursor: pointer; font-size: 16px; font-weight: 700; transition: all .2s; }
+    .qty-control button:hover { background: #f36f21; color: #fff; border-color: #f36f21; }
+    .qty-control span { font-size: 15px; font-weight: 600; min-width: 24px; text-align: center; }
+    .remove-row { background: none; border: none; color: #ccc; cursor: pointer; font-size: 16px; transition: color .2s; }
+    .remove-row:hover { color: #e74c3c; }
+    .item-price { font-weight: 700; color: #1a1a1a; font-size: 15px; }
+    .empty-cart-state { text-align: center; padding: 80px 20px; }
+    .empty-cart-state i { font-size: 4rem; color: #ddd; margin-bottom: 20px; display: block; }
+    .empty-cart-state h3 { font-size: 1.4rem; font-weight: 700; margin-bottom: 10px; }
+    .empty-cart-state p { color: #999; margin-bottom: 24px; }
+    .order-summary { background: #fff; border-radius: 16px; padding: 28px; box-shadow: 0 4px 20px rgba(0,0,0,0.07); position: sticky; top: 100px; }
+    .order-summary h3 { font-size: 1.1rem; font-weight: 800; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 2px solid #f0f0f0; }
+    .summary-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; font-size: 14px; }
+    .summary-row span:first-child { color: #666; }
+    .summary-row.total { font-size: 16px; font-weight: 800; padding-top: 16px; margin-top: 8px; border-top: 2px solid #f0f0f0; }
+    .summary-row.total span:last-child { color: #f36f21; font-size: 1.2rem; }
+    .promo-row { display: flex; gap: 8px; margin: 20px 0; }
+    .promo-row input { flex: 1; border: 1px solid #e0e0e0; border-radius: 8px; padding: 10px 14px; font-size: 13px; font-family: inherit; outline: none; }
+    .promo-row input:focus { border-color: #f36f21; }
+    .promo-row button { background: #1a1a1a; color: #fff; border: none; padding: 10px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; transition: background .2s; white-space: nowrap; }
+    .promo-row button:hover { background: #f36f21; }
+    .checkout-section { margin-top: 32px; border-top: 2px solid #f0f0f0; padding-top: 28px; }
+    .checkout-section h3 { font-size: 1.1rem; font-weight: 800; margin-bottom: 20px; }
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .5px; color: #666; margin-bottom: 6px; }
+    .form-group input, .form-group select, .form-group textarea { width: 100%; border: 1px solid #e0e0e0; border-radius: 8px; padding: 12px 14px; font-size: 14px; font-family: inherit; outline: none; transition: border-color .2s; }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: #f36f21; }
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .payment-methods { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+    .payment-option { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border: 2px solid #e0e0e0; border-radius: 10px; cursor: pointer; transition: all .2s; }
+    .payment-option:has(input:checked), .payment-option.selected { border-color: #f36f21; background: #fff8f4; }
+    .payment-option input[type="radio"] { accent-color: #f36f21; width: 16px; height: 16px; }
+    .payment-option label { cursor: pointer; font-size: 14px; font-weight: 600; flex: 1; margin: 0; }
+    .payment-option .pay-icon { font-size: 1.2rem; color: #f36f21; width: 20px; text-align: center; }
+    .place-order-btn { width: 100%; background: #f36f21; color: #fff; border: none; padding: 16px; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; transition: background .3s; margin-top: 8px; }
+    .place-order-btn:hover { background: #d15810; }
+    .place-order-btn:disabled { background: #ccc; cursor: not-allowed; }
+    .security-note { display: flex; align-items: center; gap: 8px; font-size: 12px; color: #999; margin-top: 12px; justify-content: center; }
+    .success-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.6); z-index: 2000; align-items: center; justify-content: center; }
+    .success-overlay.show { display: flex; }
+    .success-box { background: #fff; border-radius: 20px; padding: 50px 40px; text-align: center; max-width: 440px; width: 90%; animation: popIn .4s ease; }
+    @keyframes popIn { from { transform: scale(.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    .success-icon { width: 80px; height: 80px; background: #f0fdf4; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; }
+    .success-icon i { font-size: 2.5rem; color: #22c55e; }
+    .success-box h2 { font-size: 1.5rem; font-weight: 800; margin-bottom: 10px; }
+    .success-box p { color: #666; margin-bottom: 6px; font-size: 14px; }
+    .order-ref { font-size: 1.1rem; font-weight: 700; color: #f36f21; margin: 12px 0 20px; }
+    .success-box .cta-button { display: inline-block; }
+    @media (max-width: 900px) {
+      .cart-page-grid { grid-template-columns: 1fr; }
+      .order-summary { position: static; }
+    }
+    @media (max-width: 600px) {
+      .cart-table th:nth-child(3), .cart-table td:nth-child(3) { display: none; }
+      .form-row-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+
+      <nav class="navbar">
+        <div class="navbar-top">
+            <div class="logo">
+                <a href="index.html">leez <span>world.</span></a>
+            </div>
+<div class="nav-icons">
+                <a href="login.html" class="user-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 21v-2a4 4 0 0 0-3-3.87"></path>
+                        <path d="M4 21v-2a4 4 0 0 1 3-3.87"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                </a>
+                <a href="wishlist.html" class="wishlist-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                    </svg>
+                </a>
+                <div class="cart-trigger" id="cart-btn">
+                    <a href="cart.html" class="cart-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                            <path d="M16 10a4 4 0 0 1-8 0"></path>
+                        </svg>
+                        <span id="cart-count">0</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+
+        <div class="navbar-bottom">
+            <div class="nav-links" id="navLinks">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="product.html">Shop</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="showroom.html">Showroom</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="FAQ.html">FAQ</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+  <div style="background:#f9f9f9;padding:18px 0;border-bottom:1px solid #eee;">
+    <div class="container" style="display:flex;align-items:center;gap:8px;font-size:13px;color:#999;">
+      <a href="index.html" style="color:#999;transition:color .2s;" onmouseover="this.style.color='#f36f21'" onmouseout="this.style.color='#999'">Home</a>
+      <i class="fas fa-chevron-right" style="font-size:10px;"></i>
+      <span style="color:#1a1a1a;font-weight:600;">Cart & Checkout</span>
+    </div>
+  </div>
+
+  <section class="cart-page">
+    <div class="container">
+      <h1 class="cart-page-title">Your Cart</h1>
+      <p class="cart-page-subtitle" id="cartSubtitle">Loading your itemsâ€¦</p>
+
+      <div id="cartPageContent">
+        <div class="cart-page-grid">
+          <div>
+            <table class="cart-table" id="cartPageTable">
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th>Price</th>
+                  <th>Quantity</th>
+                  <th>Total</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="cartPageBody"></tbody>
+            </table>
+
+            <div id="emptyCartState" class="empty-cart-state" style="display:none;">
+              <i class="fas fa-shopping-bag"></i>
+              <h3>Your cart is empty</h3>
+              <p>Looks like you haven't added any items yet.</p>
+              <a href="product.html" class="cta-button">Start Shopping</a>
+            </div>
+
+            <div id="cartActions" style="display:flex;justify-content:space-between;align-items:center;margin-top:24px;flex-wrap:wrap;gap:12px;">
+              <a href="product.html" style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#666;transition:color .2s;" onmouseover="this.style.color='#f36f21'" onmouseout="this.style.color='#666'"><i class="fas fa-arrow-left"></i> Continue Shopping</a>
+              <button onclick="clearCartPage()" style="background:none;border:1px solid #ddd;padding:10px 20px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:600;color:#999;transition:all .2s;" onmouseover="this.style.borderColor='#e74c3c';this.style.color='#e74c3c'" onmouseout="this.style.borderColor='#ddd';this.style.color='#999'">Clear Cart</button>
+            </div>
+
+            <div class="checkout-section" id="checkoutSection">
+              <h3>Delivery Information</h3>
+              <form id="checkoutForm">
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label>First Name</label>
+                    <input type="text" id="co-firstname" placeholder="First name" required>
+                  </div>
+                  <div class="form-group">
+                    <label>Last Name</label>
+                    <input type="text" id="co-lastname" placeholder="Last name" required>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label>Email Address</label>
+                  <input type="email" id="co-email" placeholder="example@email.com" required>
+                </div>
+                <div class="form-group">
+                  <label>Email verification (OTP)</label>
+                  <button type="button" class="otp-btn otp-btn-secondary" id="sendOtpCartBtn">
+                    Send OTP to Email
+                  </button>
+                </div>
+                <div class="form-group">
+                  <label for="otpCartInput">Enter OTP</label>
+                  <div class="otp-actions">
+                    <input
+                      type="text"
+                      id="otpCartInput"
+                      class="otp-input"
+                      inputmode="numeric"
+                      maxlength="6"
+                      placeholder="6-digit code"
+                    >
+                    <button type="button" class="otp-btn" id="verifyOtpCartBtn">
+                      Verify OTP
+                    </button>
+                  </div>
+                  <p id="otpCartStatus" style="font-size:12px;color:#666;margin-top:4px;"></p>
+                </div>
+                <div id="cart-locked-section" class="hidden-before-otp">
+                  <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" id="co-phone" placeholder="+234 800 000 0000" required>
+                  </div>
+                  <div class="form-group">
+                    <label>Delivery Address</label>
+                    <input type="text" id="co-address" placeholder="Street address, apartment, etc." required>
+                  </div>
+                  <div class="form-row-2">
+                    <div class="form-group">
+                      <label>City</label>
+                      <input type="text" id="co-city" placeholder="Lagos" required>
+                    </div>
+                    <div class="form-group">
+                      <label>State</label>
+                      <select id="co-state" required>
+                        <option value="">Select state</option>
+                        <option>Lagos</option>
+                        <option>Abuja (FCT)</option>
+                        <option>Rivers</option>
+                        <option>Kano</option>
+                        <option>Oyo</option>
+                        <option>Anambra</option>
+                        <option>Delta</option>
+                        <option>Enugu</option>
+                        <option>Imo</option>
+                        <option>Other</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label>Additional Notes (optional)</label>
+                    <textarea id="co-notes" rows="3" placeholder="Special delivery instructions, gate codes, etc."></textarea>
+                  </div>
+
+                  <div class="checkout-section" style="padding-top:24px;margin-top:0;border-top:2px solid #f0f0f0;">
+                    <h3>Payment Method</h3>
+                    <div class="payment-methods">
+                      <label class="payment-option selected">
+                        <input type="radio" name="payment" value="transfer" checked onchange="document.querySelectorAll('.payment-option').forEach(o=>o.classList.remove('selected'));this.closest('.payment-option').classList.add('selected')">
+                        <span class="pay-icon"><i class="fas fa-university"></i></span>
+                        <span>Bank Transfer</span>
+                      </label>
+                      <label class="payment-option">
+                        <input type="radio" name="payment" value="card" onchange="document.querySelectorAll('.payment-option').forEach(o=>o.classList.remove('selected'));this.closest('.payment-option').classList.add('selected')">
+                        <span class="pay-icon"><i class="fas fa-credit-card"></i></span>
+                        <span>Debit / Credit Card</span>
+                      </label>
+                      <label class="payment-option">
+                        <input type="radio" name="payment" value="whatsapp" onchange="document.querySelectorAll('.payment-option').forEach(o=>o.classList.remove('selected'));this.closest('.payment-option').classList.add('selected')">
+                        <span class="pay-icon"><i class="fab fa-whatsapp" style="color:#25D366;"></i></span>
+                        <span>Order via WhatsApp</span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div>
+            <div class="order-summary">
+              <h3>Order Summary</h3>
+              <div id="summaryItems"></div>
+              <div class="promo-row">
+                <input type="text" id="promoCode" placeholder="Promo code">
+                <button onclick="applyPromo()">Apply</button>
+              </div>
+              <div class="summary-row">
+                <span>Subtotal</span>
+                <span id="summarySubtotal">â‚¦0.00</span>
+              </div>
+              <div class="summary-row">
+                <span>Delivery</span>
+                <span id="summaryDelivery">â‚¦0.00</span>
+              </div>
+              <div class="summary-row" id="discountRow" style="display:none;color:#22c55e;">
+                <span>Discount</span>
+                <span id="summaryDiscount">-â‚¦0.00</span>
+              </div>
+              <div class="summary-row total">
+                <span>Total</span>
+                <span id="summaryTotal">â‚¦0.00</span>
+              </div>
+              <button class="place-order-btn" id="placeOrderBtn" onclick="placeOrder()">
+                <i class="fas fa-lock" style="margin-right:8px;font-size:13px;"></i>Place Order
+              </button>
+              <p class="security-note"><i class="fas fa-shield-alt"></i> Secure & encrypted checkout</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="success-overlay" id="successOverlay">
+    <div class="success-box">
+      <div class="success-icon"><i class="fas fa-check"></i></div>
+      <h2>Order Placed!</h2>
+      <p>Thank you for shopping with Leez World.</p>
+      <p class="order-ref" id="orderRef"></p>
+      <p style="margin-bottom:24px;">We'll contact you at <strong id="orderEmail"></strong> to confirm delivery details.</p>
+      <a href="index.html" class="cta-button">Continue Shopping</a>
+    </div>
+  </div>
+
+ 
+    <!-- Footer -->
+    <footer>
+        <div class="footer-main">
+            <div class="footer-col">
+                <h3>leez <span>world.</span></h3>
+                <p>Making everyday life beautiful since 1991. Premium home decoration for modern Nigerian homes.</p>
+                     <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Shop</h4>
+                <a href="product.html?category=living-room">Living Room</a>
+                <a href="product.html?category=bedroom">Bedroom</a>
+                <a href="product.html?category=dining">Dining</a>
+                <a href="product.html?category=kitchen">Kitchen</a>
+                <a href="product.html?category=outdoor">Outdoor</a>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <a href="about.html">About Us</a>
+                <a href="showroom.html">Showroom</a>
+                <a href="blog.html">Blog</a>
+                <a href="contact.html">Contact</a>
+                <a href="careers.html">Careers</a>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <a href="faq.html">FAQ</a>
+                <a href="shipping.html">Shipping Info</a>
+                <a href="returns.html">Returns</a>
+                <a href="track-order.html">Track Order</a>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Us</h4>
+                <p><i class="fas fa-map-marker-alt"></i> funsho william,lagos</p>
+                <p><i class="fas fa-phone"></i> +234 81 293 56 364</p>
+                <p><i class="fas fa-envelope"></i> hello@leezworld.com</p>
+            </div>
+        </div>  
+
+        
+    <!-- Newsletter Section -->
+        <div class="newsletter-content">
+            <h2>Subscribe to Our Newsletter</h2>
+            <p>Get exclusive offers, new arrivals and design tips delivered to your inbox</p>
+            <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
+                <input type="email" placeholder="example@email.com" required>
+                <button type="submit">Subscribe</button>
+            </form>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 1991 Leez World. All rights reserved. | Made with ❤️ in Nigeria</p>
+        </div>
+    </footer>
+
+
+  <div class="cart-sidebar" id="cart-sidebar">
+    <div class="cart-header"><h3>Your Bag</h3><button id="close-cart">&times;</button></div>
+    <div class="cart-items" id="cart-items"><p class="empty-msg">Your bag is empty.</p></div>
+    <div class="cart-footer">
+      <div class="total"><span>Total:</span><span id="cart-total">â‚¦0.00</span></div>
+      <button class="checkout-btn" onclick="checkout()">Checkout</button>
+    </div>
+  </div>
+  <div class="overlay" id="overlay"></div>
+
+  <!-- Paystack inline script for frontend-only payments -->
+  <script src="https://js.paystack.co/v1/inline.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script src="script.js"></script>
+  <script>
+    // Paystack public key (test). Using your real test key.
+    var PAYSTACK_PUBLIC_KEY = 'pk_test_412822c0a64bfffb2719cc4a68390117578cce08';
+
+    // EmailJS config for OTP – using your EmailJS project (test/dev)
+    var EMAILJS_PUBLIC_KEY = '4BW8I2ijAMem8G66p';
+    var EMAILJS_SERVICE_ID = 'service_m6cuisk';
+    var EMAILJS_TEMPLATE_ID = 'template_pedwq46';
+
+    // Simple OTP state (frontend-only)
+    var cartCurrentOtp = null;
+    var cartOtpExpiresAt = null;
+    var cartIsOtpVerified = false;
+    var cartIsSendingOtp = false;
+
+    var promoDiscount = 0;
+    var promoApplied = false;
+
+    var DELIVERY_FEE = 15000;
+
+    function setOtpCartStatus(message, type) {
+      var el = document.getElementById('otpCartStatus');
+      if (!el) return;
+      el.textContent = message || '';
+      if (type === 'error') {
+        el.style.color = '#e74c3c';
+      } else if (type === 'success') {
+        el.style.color = '#22c55e';
+      } else {
+        el.style.color = '#666';
+      }
+    }
+
+    function initEmailJsForCart() {
+      if (!window.emailjs || !EMAILJS_PUBLIC_KEY || EMAILJS_PUBLIC_KEY === 'YOUR_EMAILJS_PUBLIC_KEY') {
+        console.warn('EmailJS not configured for cart OTP.');
+        return false;
+      }
+      try {
+        emailjs.init(EMAILJS_PUBLIC_KEY);
+        return true;
+      } catch (e) {
+        console.warn('Failed to init EmailJS for cart', e);
+        return false;
+      }
+    }
+
+    function generateCartOtp() {
+      return Math.floor(100000 + Math.random() * 900000).toString();
+    }
+
+    function sendCartOtpEmail(email, otp) {
+      if (!window.emailjs) {
+        return Promise.reject(new Error('EmailJS SDK not loaded'));
+      }
+      if (!EMAILJS_SERVICE_ID || !EMAILJS_TEMPLATE_ID ||
+          EMAILJS_SERVICE_ID === 'YOUR_SERVICE_ID' ||
+          EMAILJS_TEMPLATE_ID === 'YOUR_TEMPLATE_ID') {
+        return Promise.reject(new Error('EmailJS service/template not configured'));
+      }
+
+      var firstEl = document.getElementById('co-firstname');
+      var lastEl = document.getElementById('co-lastname');
+      var first = firstEl && firstEl.value ? firstEl.value : '';
+      var last = lastEl && lastEl.value ? lastEl.value : '';
+      var name = (first + ' ' + last).trim() || 'Customer';
+
+      return emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+        title: 'otp',
+        name: name,
+        otp_code: otp,
+        to_email: email,
+        email: email,
+        // Fallbacks in case old template variables still exist
+        time: new Date().toISOString(),
+        message: ''
+      });
+    }
+
+    function attachCartOtpHandlers() {
+      var sendBtn = document.getElementById('sendOtpCartBtn');
+      var verifyBtn = document.getElementById('verifyOtpCartBtn');
+      var otpInput = document.getElementById('otpCartInput');
+      var lockedSection = document.getElementById('cart-locked-section');
+      if (!sendBtn || !verifyBtn || !otpInput) return;
+
+      var emailJsReady = initEmailJsForCart();
+
+      sendBtn.addEventListener('click', function () {
+        var emailInput = document.getElementById('co-email');
+        var email = (emailInput && emailInput.value || '').trim();
+        if (!email || !/^[^@]+@[^@]+\.[a-z]{2,}$/i.test(email)) {
+          setOtpCartStatus('Please enter a valid email address first.', 'error');
+          return;
+        }
+
+        if (!emailJsReady) {
+          emailJsReady = initEmailJsForCart();
+          if (!emailJsReady) {
+            setOtpCartStatus('OTP email service is not configured. Please contact support.', 'error');
+            return;
+          }
+        }
+
+        if (cartIsSendingOtp) return;
+
+        var otp = generateCartOtp();
+        cartCurrentOtp = otp;
+        cartOtpExpiresAt = Date.now() + 5 * 60 * 1000; // 5 minutes
+        cartIsOtpVerified = false;
+
+        cartIsSendingOtp = true;
+        sendBtn.disabled = true;
+        setOtpCartStatus('Sending OTP...', null);
+
+        sendCartOtpEmail(email, otp)
+          .then(function () {
+            setOtpCartStatus('OTP sent to your email. Please enter the 6-digit code.', 'success');
+          })
+          .catch(function () {
+            setOtpCartStatus('Could not send OTP. Please try again.', 'error');
+          })
+          .finally(function () {
+            cartIsSendingOtp = false;
+            sendBtn.disabled = false;
+          });
+      });
+
+      verifyBtn.addEventListener('click', function () {
+        var entered = otpInput.value.trim();
+
+        if (!cartCurrentOtp || !cartOtpExpiresAt || Date.now() > cartOtpExpiresAt) {
+          setOtpCartStatus('Your OTP has expired or is not set. Please request a new one.', 'error');
+          cartIsOtpVerified = false;
+          return;
+        }
+
+        if (entered !== cartCurrentOtp) {
+          setOtpCartStatus('Incorrect OTP. Please check the code and try again.', 'error');
+          cartIsOtpVerified = false;
+          return;
+        }
+
+        cartIsOtpVerified = true;
+        cartCurrentOtp = null;
+        cartOtpExpiresAt = null;
+        setOtpCartStatus('OTP verified. You can now place your order.', 'success');
+
+        // Reveal the rest of the delivery/payment fields
+        if (lockedSection && lockedSection.classList.contains('hidden-before-otp')) {
+          lockedSection.classList.remove('hidden-before-otp');
+        }
+
+        // Hide OTP controls after successful verification
+        var otpGroup = otpInput.closest('.form-group');
+        var sendGroup = sendBtn.closest('.form-group');
+        if (otpGroup) {
+          otpGroup.classList.add('hidden-before-otp');
+        }
+        if (sendGroup) {
+          sendGroup.classList.add('hidden-before-otp');
+        }
+      });
+    }
+
+    function renderCartPage() {
+      var cart = [];
+      try { cart = JSON.parse(localStorage.getItem('leezCart')) || []; } catch(e) {}
+
+      var body = document.getElementById('cartPageBody');
+      var emptyState = document.getElementById('emptyCartState');
+      var table = document.getElementById('cartPageTable');
+      var actions = document.getElementById('cartActions');
+      var checkoutSection = document.getElementById('checkoutSection');
+      var subtitle = document.getElementById('cartSubtitle');
+      var placeBtn = document.getElementById('placeOrderBtn');
+
+      if (cart.length === 0) {
+        if (body) body.innerHTML = '';
+        if (table) table.style.display = 'none';
+        if (emptyState) emptyState.style.display = 'block';
+        if (actions) actions.style.display = 'none';
+        if (checkoutSection) checkoutSection.style.display = 'none';
+        if (subtitle) subtitle.textContent = '';
+        if (placeBtn) placeBtn.disabled = true;
+        updateSummary(cart);
+        return;
+      }
+
+      if (table) table.style.display = '';
+      if (emptyState) emptyState.style.display = 'none';
+      if (actions) actions.style.display = 'flex';
+      if (checkoutSection) checkoutSection.style.display = 'block';
+      if (placeBtn) placeBtn.disabled = false;
+
+      var totalItems = cart.reduce(function(s, i) { return s + i.qty; }, 0);
+      if (subtitle) subtitle.textContent = totalItems + ' item' + (totalItems !== 1 ? 's' : '') + ' in your cart';
+
+      if (body) {
+        body.innerHTML = cart.map(function(item) {
+          return '<tr>' +
+            '<td><div class="cart-product-cell"><img src="' + item.image + '" alt="' + item.name + '" onerror="this.src=\'https://via.placeholder.com/80x80/FF6600/ffffff?text=LW\'"><div><h4>' + item.name + '</h4></div></div></td>' +
+            '<td class="item-price">' + formatNaira(item.price) + '</td>' +
+            '<td><div class="qty-control"><button onclick="changeQtyPage(' + item.id + ', -1)">-</button><span id="qty-' + item.id + '">' + item.qty + '</span><button onclick="changeQtyPage(' + item.id + ', 1)">+</button></div></td>' +
+            '<td class="item-price" id="rowtotal-' + item.id + '">' + formatNaira(item.price * item.qty) + '</td>' +
+            '<td><button class="remove-row" onclick="removeRowPage(' + item.id + ')"><i class="fas fa-trash"></i></button></td>' +
+            '</tr>';
+        }).join('');
+      }
+
+      updateSummary(cart);
+    }
+
+    function changeQtyPage(id, change) {
+      var cart = [];
+      try { cart = JSON.parse(localStorage.getItem('leezCart')) || []; } catch(e) {}
+      var item = cart.find(function(i) { return i.id === id; });
+      if (!item) return;
+      item.qty = Math.max(1, item.qty + change);
+      localStorage.setItem('leezCart', JSON.stringify(cart));
+      var qtyEl = document.getElementById('qty-' + id);
+      var rowEl = document.getElementById('rowtotal-' + id);
+      if (qtyEl) qtyEl.textContent = item.qty;
+      if (rowEl) rowEl.textContent = formatNaira(item.price * item.qty);
+      updateCartCount();
+      updateSummary(cart);
+    }
+
+    function removeRowPage(id) {
+      var cart = [];
+      try { cart = JSON.parse(localStorage.getItem('leezCart')) || []; } catch(e) {}
+      cart = cart.filter(function(i) { return i.id !== id; });
+      localStorage.setItem('leezCart', JSON.stringify(cart));
+      updateCartCount();
+      renderCartPage();
+    }
+
+    function clearCartPage() {
+      if (!confirm('Remove all items from your cart?')) return;
+      localStorage.setItem('leezCart', JSON.stringify([]));
+      updateCartCount();
+      renderCartPage();
+    }
+
+    function updateSummary(cart) {
+      cart = cart || [];
+      var subtotal = cart.reduce(function(s, i) { return s + i.price * i.qty; }, 0);
+      var delivery = cart.length > 0 ? (subtotal >= 100000 ? 0 : DELIVERY_FEE) : 0;
+      var total = subtotal + delivery - promoDiscount;
+
+      var subEl = document.getElementById('summarySubtotal');
+      var delEl = document.getElementById('summaryDelivery');
+      var totEl = document.getElementById('summaryTotal');
+      var discRow = document.getElementById('discountRow');
+      var discEl = document.getElementById('summaryDiscount');
+      var summaryItems = document.getElementById('summaryItems');
+
+      if (subEl) subEl.textContent = formatNaira(subtotal);
+      if (delEl) delEl.textContent = delivery === 0 ? 'Free' : formatNaira(delivery);
+      if (totEl) totEl.textContent = formatNaira(Math.max(0, total));
+
+      if (discRow) discRow.style.display = promoDiscount > 0 ? 'flex' : 'none';
+      if (discEl) discEl.textContent = '-' + formatNaira(promoDiscount);
+
+      if (summaryItems) {
+        summaryItems.innerHTML = cart.map(function(item) {
+          return '<div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:10px;"><span style="color:#666;flex:1;padding-right:12px;">' + item.name + ' Ã— ' + item.qty + '</span><span style="font-weight:600;">' + formatNaira(item.price * item.qty) + '</span></div>';
+        }).join('');
+      }
+    }
+
+    function applyPromo() {
+      if (promoApplied) { showNotification('Promo already applied', 'error'); return; }
+      var code = (document.getElementById('promoCode').value || '').trim().toUpperCase();
+      var cart = [];
+      try { cart = JSON.parse(localStorage.getItem('leezCart')) || []; } catch(e) {}
+      var subtotal = cart.reduce(function(s, i) { return s + i.price * i.qty; }, 0);
+
+      var discounts = { 'LEEZ10': 0.10, 'WELCOME15': 0.15, 'SAVE20': 0.20 };
+      if (discounts[code]) {
+        promoDiscount = Math.round(subtotal * discounts[code]);
+        promoApplied = true;
+        showNotification('Promo applied! ' + Math.round(discounts[code] * 100) + '% off');
+        updateSummary(cart);
+      } else {
+        showNotification('Invalid promo code', 'error');
+      }
+    }
+
+    function buildOrderObject(cart, ref, firstname, lastname, email, phone, address, city, state, total) {
+      return {
+        ref: ref,
+        date: new Date().toISOString(),
+        customer: { name: firstname + ' ' + lastname, email: email, phone: phone },
+        address: address + ', ' + city + ', ' + state,
+        items: cart,
+        total: Math.max(0, total),
+        status: 'Pending'
+      };
+    }
+
+    function finalizeOrder(order, total) {
+      var email = order.customer.email;
+
+      var orders = [];
+      try { orders = JSON.parse(localStorage.getItem('lw_orders') || '[]'); } catch(ex) {}
+      orders.unshift(order);
+      localStorage.setItem('lw_orders', JSON.stringify(orders));
+
+      localStorage.setItem('leezCart', JSON.stringify([]));
+      updateCartCount();
+
+      document.getElementById('orderRef').textContent = 'Order #' + order.ref;
+      document.getElementById('orderEmail').textContent = email;
+      document.getElementById('successOverlay').classList.add('show');
+
+      // Placeholder hook: send confirmation email here if integrated (e.g. EmailJS)
+      if (window.sendOrderEmail) {
+        try { window.sendOrderEmail(order); } catch (e) {}
+      }
+
+      var payment = document.querySelector('input[name="payment"]:checked');
+      if (payment && payment.value === 'whatsapp') {
+        var cityState = order.address || '';
+        var msg = 'Hi Leez World! I just placed order #' + order.ref + ' for ' + formatNaira(total) + '. Delivery to ' + cityState + '.';
+        setTimeout(function() {
+          window.open('https://wa.me/2348129356364?text=' + encodeURIComponent(msg), '_blank');
+        }, 800);
+      }
+    }
+
+    function startPaystackPayment(total, firstname, lastname, email, phone, address, city, state, cart) {
+      if (!window.PaystackPop || !PAYSTACK_PUBLIC_KEY || PAYSTACK_PUBLIC_KEY === 'pk_test_xxxxx') {
+        showNotification('Paystack is not configured. Please add your test public key.', 'error');
+        var btnRestore = document.getElementById('placeOrderBtn');
+        if (btnRestore) { btnRestore.disabled = false; btnRestore.textContent = 'Place Order'; }
+        return;
+      }
+
+      var subtotal = cart.reduce(function(s, i) { return s + i.price * i.qty; }, 0);
+      var delivery = subtotal >= 100000 ? 0 : DELIVERY_FEE;
+      var grandTotal = subtotal + delivery - promoDiscount;
+      var amountNaira = Math.max(0, grandTotal);
+
+      var baseRef = 'LW-' + Date.now().toString(36).toUpperCase();
+      var paymentMethod = (document.querySelector('input[name="payment"]:checked') || {}).value || 'transfer';
+      var paystackRefPrefix = paymentMethod === 'card' ? 'CARD' : 'BANK';
+      var paystackRef = paystackRefPrefix + '-' + Date.now();
+
+      var order = buildOrderObject(cart, baseRef, firstname, lastname, email, phone, address, city, state, amountNaira);
+
+      var handler = PaystackPop.setup({
+        key: PAYSTACK_PUBLIC_KEY,
+        email: email,
+        amount: Math.round(amountNaira * 100),
+        ref: paystackRef,
+        metadata: {
+          custom_fields: [
+            { display_name: 'Customer Name', variable_name: 'customer_name', value: firstname + ' ' + lastname },
+            { display_name: 'Order Ref', variable_name: 'order_ref', value: baseRef }
+          ]
+        },
+        channels: paymentMethod === 'card' ? ['card'] : ['bank'],
+        callback: function(response) {
+          finalizeOrder(order, amountNaira);
+          var btnDone = document.getElementById('placeOrderBtn');
+          if (btnDone) { btnDone.disabled = false; btnDone.textContent = 'Place Order'; }
+        },
+        onClose: function() {
+          showNotification('You closed the Paystack window. No charge was made.', 'error');
+          var btnRestore = document.getElementById('placeOrderBtn');
+          if (btnRestore) { btnRestore.disabled = false; btnRestore.textContent = 'Place Order'; }
+        }
+      });
+
+      handler.openIframe();
+    }
+
+    function placeOrder() {
+      var cart = [];
+      try { cart = JSON.parse(localStorage.getItem('leezCart')) || []; } catch(e) {}
+      if (cart.length === 0) { showNotification('Your cart is empty!', 'error'); return; }
+
+      var firstname = (document.getElementById('co-firstname').value || '').trim();
+      var lastname = (document.getElementById('co-lastname').value || '').trim();
+      var email = (document.getElementById('co-email').value || '').trim();
+      var phone = (document.getElementById('co-phone').value || '').trim();
+      var address = (document.getElementById('co-address').value || '').trim();
+      var city = (document.getElementById('co-city').value || '').trim();
+      var state = (document.getElementById('co-state').value || '').trim();
+
+      if (!firstname || !lastname) { showNotification('Please enter your full name', 'error'); return; }
+      if (!email || !/^[^@]+@[^@]+\.[a-z]{2,}$/i.test(email)) { showNotification('Please enter a valid email', 'error'); return; }
+      if (!phone) { showNotification('Please enter your phone number', 'error'); return; }
+      if (!address || !city || !state) { showNotification('Please complete delivery address', 'error'); return; }
+
+      var btn = document.getElementById('placeOrderBtn');
+      if (btn) { btn.disabled = true; btn.textContent = 'Processingâ€¦'; }
+
+      var payment = document.querySelector('input[name="payment"]:checked');
+      var method = payment ? payment.value : 'transfer';
+
+      // Require OTP verification for Paystack methods (card/bank)
+      if (method !== 'whatsapp' && !cartIsOtpVerified) {
+        showNotification('Please verify the OTP sent to your email before placing your order.', 'error');
+        if (btn) { btn.disabled = false; btn.textContent = 'Place Order'; }
+        return;
+      }
+
+      if (method === 'whatsapp') {
+        // WhatsApp orders do not require Paystack – keep existing instant placement
+        setTimeout(function() {
+          var subtotal = cart.reduce(function(s, i) { return s + i.price * i.qty; }, 0);
+          var delivery = subtotal >= 100000 ? 0 : DELIVERY_FEE;
+          var total = subtotal + delivery - promoDiscount;
+
+          var ref = 'LW-' + Date.now().toString(36).toUpperCase();
+          var order = buildOrderObject(cart, ref, firstname, lastname, email, phone, address, city, state, total);
+          finalizeOrder(order, total);
+
+          if (btn) { btn.disabled = false; btn.textContent = 'Place Order'; }
+        }, 800);
+      } else {
+        // Card or bank transfer via Paystack – only finalize after successful payment
+        startPaystackPayment(0, firstname, lastname, email, phone, address, city, state, cart);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      // Ensure OTP-gated section starts hidden and OTP state is reset
+      cartIsOtpVerified = false;
+      var lockedSection = document.getElementById('cart-locked-section');
+      if (lockedSection && !lockedSection.classList.contains('hidden-before-otp')) {
+        lockedSection.classList.add('hidden-before-otp');
+      }
+
+      renderCartPage();
+      attachCartOtpHandlers();
+    });
+  </script>
+</body>
+</html>

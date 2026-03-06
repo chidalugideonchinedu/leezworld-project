@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Careers | Leez World</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .careers-hero { background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%); color: #fff; padding: 90px 0; text-align: center; }
+    .careers-hero h1 { font-size: 3rem; font-weight: 800; margin-bottom: 16px; }
+    .careers-hero p { font-size: 1.1rem; color: rgba(255,255,255,.7); max-width: 600px; margin: 0 auto; }
+    .careers-hero .hero-badge { display: inline-block; background: #f36f21; color: #fff; padding: 6px 16px; border-radius: 20px; font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 20px; }
+    .perks-section { padding: 80px 0; background: #f9f9f9; }
+    .perks-section .section-header { text-align: center; margin-bottom: 50px; }
+    .perks-section .section-header h2 { font-size: 2rem; font-weight: 800; margin-bottom: 10px; }
+    .perks-section .section-header p { color: #666; }
+    .perks-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .perk-card { background: #fff; border-radius: 16px; padding: 32px 24px; text-align: center; box-shadow: 0 4px 16px rgba(0,0,0,0.06); }
+    .perk-icon { width: 56px; height: 56px; background: #fff8f4; border-radius: 14px; display: flex; align-items: center; justify-content: center; margin: 0 auto 18px; }
+    .perk-icon i { font-size: 1.5rem; color: #f36f21; }
+    .perk-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 8px; }
+    .perk-card p { font-size: 13px; color: #666; line-height: 1.7; }
+    .jobs-section { padding: 80px 0; }
+    .jobs-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 36px; flex-wrap: wrap; gap: 16px; }
+    .jobs-header h2 { font-size: 2rem; font-weight: 800; }
+    .dept-filter { display: flex; gap: 10px; flex-wrap: wrap; }
+    .dept-btn { padding: 8px 18px; border-radius: 20px; border: 1px solid #ddd; background: #fff; font-size: 13px; font-weight: 600; cursor: pointer; transition: all .2s; font-family: inherit; }
+    .dept-btn:hover, .dept-btn.active { background: #f36f21; color: #fff; border-color: #f36f21; }
+    .job-card { background: #fff; border-radius: 16px; padding: 28px 30px; margin-bottom: 16px; box-shadow: 0 2px 12px rgba(0,0,0,0.06); display: flex; justify-content: space-between; align-items: center; gap: 20px; transition: box-shadow .3s; }
+    .job-card:hover { box-shadow: 0 6px 25px rgba(0,0,0,0.1); }
+    .job-meta { flex: 1; }
+    .job-dept { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #f36f21; margin-bottom: 6px; }
+    .job-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; }
+    .job-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+    .job-tag { font-size: 12px; color: #666; background: #f5f5f5; padding: 4px 12px; border-radius: 20px; }
+    .apply-btn { background: #1a1a1a; color: #fff; border: none; padding: 12px 24px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; transition: background .2s; white-space: nowrap; font-family: inherit; }
+    .apply-btn:hover { background: #f36f21; }
+    .apply-modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.6); z-index: 2000; align-items: center; justify-content: center; }
+    .apply-modal.show { display: flex; }
+    .apply-box { background: #fff; border-radius: 20px; padding: 40px; max-width: 520px; width: 90%; max-height: 90vh; overflow-y: auto; animation: popIn .35s ease; }
+    @keyframes popIn { from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1} }
+    .apply-box h3 { font-size: 1.3rem; font-weight: 800; margin-bottom: 6px; }
+    .apply-box .apply-role { font-size: 13px; color: #f36f21; font-weight: 600; margin-bottom: 24px; }
+    .apply-form .form-group { margin-bottom: 16px; }
+    .apply-form label { display: block; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; color: #666; margin-bottom: 6px; }
+    .apply-form input, .apply-form textarea, .apply-form select { width: 100%; border: 1px solid #e0e0e0; border-radius: 8px; padding: 12px 14px; font-size: 14px; font-family: inherit; outline: none; transition: border-color .2s; }
+    .apply-form input:focus, .apply-form textarea:focus { border-color: #f36f21; }
+    .apply-modal-btns { display: flex; gap: 12px; margin-top: 20px; }
+    .submit-apply-btn { flex: 1; background: #f36f21; color: #fff; border: none; padding: 14px; border-radius: 10px; font-size: 14px; font-weight: 700; cursor: pointer; transition: background .2s; font-family: inherit; }
+    .submit-apply-btn:hover { background: #d15810; }
+    .cancel-apply-btn { background: #f5f5f5; color: #666; border: none; padding: 14px 20px; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit; }
+    .no-open-jobs { text-align: center; padding: 60px 20px; color: #999; }
+    @media (max-width: 768px) {
+      .perks-grid { grid-template-columns: 1fr 1fr; }
+      .job-card { flex-direction: column; align-items: flex-start; }
+    }
+    @media (max-width: 500px) {
+      .perks-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+
+      <nav class="navbar">
+        <div class="navbar-top">
+            <div class="logo">
+                <a href="index.html">leez <span>world.</span></a>
+            </div>
+<div class="nav-icons">
+                <a href="login.html" class="user-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 21v-2a4 4 0 0 0-3-3.87"></path>
+                        <path d="M4 21v-2a4 4 0 0 1 3-3.87"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                </a>
+                <a href="wishlist.html" class="wishlist-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                    </svg>
+                </a>
+                <div class="cart-trigger" id="cart-btn">
+                    <a href="cart.html" class="cart-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                            <path d="M16 10a4 4 0 0 1-8 0"></path>
+                        </svg>
+                        <span id="cart-count">0</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+
+        <div class="navbar-bottom">
+            <div class="nav-links" id="navLinks">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="product.html">Shop</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="showroom.html">Showroom</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="FAQ.html">FAQ</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+  <div class="careers-hero">
+    <div class="container">
+      <span class="hero-badge">We're Hiring</span>
+      <h1>Grow With Leez World</h1>
+      <p>Join a passionate team that's redefining home living in Nigeria. We're always looking for talented, driven people to build something great together.</p>
+    </div>
+  </div>
+
+  <section class="perks-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Why Work With Us</h2>
+        <p>We invest in our people as much as we invest in our products</p>
+      </div>
+      <div class="perks-grid">
+        <div class="perk-card">
+          <div class="perk-icon"><i class="fas fa-chart-line"></i></div>
+          <h3>Career Growth</h3>
+          <p>Clear career paths, mentorship programs and opportunities to lead. Your growth is our priority.</p>
+        </div>
+        <div class="perk-card">
+          <div class="perk-icon"><i class="fas fa-heart"></i></div>
+          <h3>Health & Wellness</h3>
+          <p>Comprehensive HMO coverage for you and your dependants from day one.</p>
+        </div>
+        <div class="perk-card">
+          <div class="perk-icon"><i class="fas fa-laptop-house"></i></div>
+          <h3>Flexible Work</h3>
+          <p>Hybrid working arrangements and flexible hours that respect your lifestyle.</p>
+        </div>
+        <div class="perk-card">
+          <div class="perk-icon"><i class="fas fa-graduation-cap"></i></div>
+          <h3>Learning Budget</h3>
+          <p>Annual learning allowance for courses, certifications and industry conferences.</p>
+        </div>
+        <div class="perk-card">
+          <div class="perk-icon"><i class="fas fa-gift"></i></div>
+          <h3>Staff Discounts</h3>
+          <p>Enjoy exclusive staff pricing on our entire product catalogue. Furnish your home for less.</p>
+        </div>
+        <div class="perk-card">
+          <div class="perk-icon"><i class="fas fa-users"></i></div>
+          <h3>Great Culture</h3>
+          <p>A collaborative, inclusive and fun environment where your voice matters and ideas are celebrated.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="jobs-section">
+    <div class="container">
+      <div class="jobs-header">
+        <h2>Open Positions</h2>
+        <div class="dept-filter">
+          <button class="dept-btn active" onclick="filterJobs('all', this)">All</button>
+          <button class="dept-btn" onclick="filterJobs('sales', this)">Sales</button>
+          <button class="dept-btn" onclick="filterJobs('tech', this)">Tech</button>
+          <button class="dept-btn" onclick="filterJobs('design', this)">Design</button>
+          <button class="dept-btn" onclick="filterJobs('operations', this)">Operations</button>
+        </div>
+      </div>
+      <div id="jobsList"></div>
+    </div>
+  </section>
+
+  <div class="apply-modal" id="applyModal">
+    <div class="apply-box">
+      <h3>Apply Now</h3>
+      <p class="apply-role" id="applyRoleTitle"></p>
+      <form class="apply-form" id="applyForm">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="ap-name" placeholder="Your full name" required>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="ap-email" placeholder="example@email.com" required>
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" id="ap-phone" placeholder="+234 800 000 0000" required>
+        </div>
+        <div class="form-group">
+          <label>Years of Experience</label>
+          <select id="ap-exp">
+            <option>0â€“1 year</option>
+            <option>1â€“3 years</option>
+            <option>3â€“5 years</option>
+            <option>5â€“10 years</option>
+            <option>10+ years</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Cover Letter / Why You're a Great Fit</label>
+          <textarea id="ap-cover" rows="4" placeholder="Tell us why you'd be great for this roleâ€¦" required></textarea>
+        </div>
+        <div class="apply-modal-btns">
+          <button type="submit" class="submit-apply-btn">Submit Application</button>
+          <button type="button" class="cancel-apply-btn" onclick="closeApplyModal()">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+ 
+    <!-- Footer -->
+    <footer>
+        <div class="footer-main">
+            <div class="footer-col">
+                <h3>leez <span>world.</span></h3>
+                <p>Making everyday life beautiful since 1991. Premium home decoration for modern Nigerian homes.</p>
+                     <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Shop</h4>
+                <a href="product.html?category=living-room">Living Room</a>
+                <a href="product.html?category=bedroom">Bedroom</a>
+                <a href="product.html?category=dining">Dining</a>
+                <a href="product.html?category=kitchen">Kitchen</a>
+                <a href="product.html?category=outdoor">Outdoor</a>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <a href="about.html">About Us</a>
+                <a href="showroom.html">Showroom</a>
+                <a href="blog.html">Blog</a>
+                <a href="contact.html">Contact</a>
+                <a href="careers.html">Careers</a>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <a href="faq.html">FAQ</a>
+                <a href="shipping.html">Shipping Info</a>
+                <a href="returns.html">Returns</a>
+                <a href="track-order.html">Track Order</a>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Us</h4>
+                <p><i class="fas fa-map-marker-alt"></i> funsho william,lagos</p>
+                <p><i class="fas fa-phone"></i> +234 81 293 56 364</p>
+                <p><i class="fas fa-envelope"></i> hello@leezworld.com</p>
+            </div>
+        </div>  
+
+        
+    <!-- Newsletter Section -->
+        <div class="newsletter-content">
+            <h2>Subscribe to Our Newsletter</h2>
+            <p>Get exclusive offers, new arrivals and design tips delivered to your inbox</p>
+            <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
+                <input type="email" placeholder="example@email.com" required>
+                <button type="submit">Subscribe</button>
+            </form>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 1991 Leez World. All rights reserved. | Made with ❤️ in Nigeria</p>
+        </div>
+    </footer>
+
+
+  <div class="cart-sidebar" id="cart-sidebar">
+    <div class="cart-header"><h3>Your Bag</h3><button id="close-cart">&times;</button></div>
+    <div class="cart-items" id="cart-items"><p class="empty-msg">Your bag is empty.</p></div>
+    <div class="cart-footer">
+      <div class="total"><span>Total:</span><span id="cart-total">â‚¦0.00</span></div>
+      <button class="checkout-btn" onclick="checkout()">Checkout</button>
+    </div>
+  </div>
+  <div class="overlay" id="overlay"></div>
+
+  <script src="script.js"></script>
+  <script>
+    var jobs = [
+      { id: 1, dept: 'sales', title: 'Senior Sales Executive', type: 'Full-time', location: 'Lagos', level: 'Senior' },
+      { id: 2, dept: 'sales', title: 'Showroom Sales Associate', type: 'Full-time', location: 'Lagos', level: 'Mid-level' },
+      { id: 3, dept: 'tech', title: 'Frontend Developer', type: 'Hybrid', location: 'Lagos / Remote', level: 'Mid-level' },
+      { id: 4, dept: 'tech', title: 'Digital Marketing Specialist', type: 'Full-time', location: 'Lagos', level: 'Mid-level' },
+      { id: 5, dept: 'design', title: 'Interior Design Consultant', type: 'Full-time', location: 'Lagos', level: 'Senior' },
+      { id: 6, dept: 'design', title: 'Graphic Designer', type: 'Full-time', location: 'Lagos / Remote', level: 'Mid-level' },
+      { id: 7, dept: 'operations', title: 'Logistics Coordinator', type: 'Full-time', location: 'Lagos', level: 'Entry-level' },
+      { id: 8, dept: 'operations', title: 'Customer Support Agent', type: 'Full-time', location: 'Lagos', level: 'Entry-level' }
+    ];
+
+    var activeJob = null;
+
+    function filterJobs(dept, btn) {
+      document.querySelectorAll('.dept-btn').forEach(function(b) { b.classList.remove('active'); });
+      if (btn) btn.classList.add('active');
+      var filtered = dept === 'all' ? jobs : jobs.filter(function(j) { return j.dept === dept; });
+      renderJobs(filtered);
+    }
+
+    function renderJobs(list) {
+      var container = document.getElementById('jobsList');
+      if (list.length === 0) {
+        container.innerHTML = '<div class="no-open-jobs"><i class="fas fa-briefcase" style="font-size:3rem;color:#ddd;display:block;margin-bottom:16px;"></i><p>No open positions in this department right now. Check back soon!</p></div>';
+        return;
+      }
+      container.innerHTML = list.map(function(job) {
+        return '<div class="job-card"><div class="job-meta"><p class="job-dept">' + job.dept.charAt(0).toUpperCase() + job.dept.slice(1) + '</p><h3 class="job-title">' + job.title + '</h3><div class="job-tags"><span class="job-tag"><i class="fas fa-briefcase" style="margin-right:4px;font-size:10px;"></i>' + job.type + '</span><span class="job-tag"><i class="fas fa-map-marker-alt" style="margin-right:4px;font-size:10px;"></i>' + job.location + '</span><span class="job-tag"><i class="fas fa-layer-group" style="margin-right:4px;font-size:10px;"></i>' + job.level + '</span></div></div><button class="apply-btn" onclick="openApplyModal(' + job.id + ')">Apply Now</button></div>';
+      }).join('');
+    }
+
+    function openApplyModal(jobId) {
+      activeJob = jobs.find(function(j) { return j.id === jobId; });
+      document.getElementById('applyRoleTitle').textContent = activeJob ? activeJob.title : '';
+      document.getElementById('applyModal').classList.add('show');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeApplyModal() {
+      document.getElementById('applyModal').classList.remove('show');
+      document.body.style.overflow = '';
+      document.getElementById('applyForm').reset();
+    }
+
+    document.getElementById('applyForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      var name = document.getElementById('ap-name').value.trim();
+      var email = document.getElementById('ap-email').value.trim();
+      if (!name || !email) { showNotification('Please fill all required fields', 'error'); return; }
+      closeApplyModal();
+      showNotification('Application submitted! We\'ll be in touch soon.');
+    });
+
+    document.getElementById('applyModal').addEventListener('click', function(e) {
+      if (e.target === this) closeApplyModal();
+    });
+
+    document.addEventListener('DOMContentLoaded', function() {
+      renderJobs(jobs);
+    });
+  </script>
+</body>
+</html>

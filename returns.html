@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Returns & Exchanges | Leez World</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .info-hero { background: linear-gradient(135deg, #1a1a1a, #2d2d2d); color: #fff; padding: 80px 0; text-align: center; }
+    .info-hero h1 { font-size: 2.8rem; font-weight: 800; margin-bottom: 14px; }
+    .info-hero p { font-size: 1rem; color: rgba(255,255,255,.7); max-width: 560px; margin: 0 auto; }
+    .info-hero .hero-badge { display: inline-block; background: #f36f21; color: #fff; padding: 6px 16px; border-radius: 20px; font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 18px; }
+    .returns-content { padding: 70px 0; }
+    .process-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-bottom: 60px; position: relative; }
+    .process-steps::before { content: ''; position: absolute; top: 28px; left: 10%; right: 10%; height: 2px; background: #f0f0f0; z-index: 0; }
+    .step-item { text-align: center; position: relative; z-index: 1; padding: 0 10px; }
+    .step-circle { width: 56px; height: 56px; background: #f36f21; color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; font-size: 1.2rem; font-weight: 800; box-shadow: 0 4px 15px rgba(243,111,33,.3); }
+    .step-item h4 { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+    .step-item p { font-size: 12px; color: #666; line-height: 1.6; }
+    .returns-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-bottom: 50px; }
+    .ret-card { background: #fff; border-radius: 16px; padding: 32px; box-shadow: 0 4px 20px rgba(0,0,0,0.07); }
+    .ret-card-header { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
+    .ret-icon { width: 52px; height: 52px; background: #fff8f4; border-radius: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .ret-icon i { font-size: 1.4rem; color: #f36f21; }
+    .ret-card-header h3 { font-size: 1.1rem; font-weight: 700; }
+    .ret-card p { color: #666; font-size: 14px; line-height: 1.75; margin-bottom: 12px; }
+    .ret-card p:last-child { margin-bottom: 0; }
+    .ret-list { list-style: none; padding: 0; }
+    .ret-list li { font-size: 14px; color: #444; padding: 8px 0; border-bottom: 1px solid #f5f5f5; display: flex; align-items: flex-start; gap: 10px; }
+    .ret-list li:last-child { border-bottom: none; }
+    .ret-list li i { color: #f36f21; font-size: 12px; margin-top: 3px; flex-shrink: 0; }
+    .ret-list.cross li i { color: #e74c3c; }
+    .section-title { font-size: 1.6rem; font-weight: 800; margin-bottom: 24px; }
+    .info-box { background: #fff8f4; border-left: 4px solid #f36f21; border-radius: 0 12px 12px 0; padding: 20px 24px; margin-bottom: 24px; }
+    .info-box p { font-size: 14px; color: #555; line-height: 1.7; margin: 0; }
+    .refund-timeline { display: flex; flex-direction: column; gap: 0; margin: 30px 0; }
+    .timeline-item { display: flex; gap: 20px; padding-bottom: 28px; position: relative; }
+    .timeline-item:not(:last-child)::before { content: ''; position: absolute; left: 19px; top: 40px; bottom: 0; width: 2px; background: #f0f0f0; }
+    .timeline-dot { width: 40px; height: 40px; background: #f36f21; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #fff; font-size: 0.85rem; font-weight: 700; }
+    .timeline-body h4 { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+    .timeline-body p { font-size: 13px; color: #666; line-height: 1.6; }
+    .return-form-section { background: #f9f9f9; padding: 60px 0; }
+    .return-form-box { background: #fff; border-radius: 20px; padding: 40px; max-width: 680px; margin: 0 auto; box-shadow: 0 4px 20px rgba(0,0,0,0.07); }
+    .return-form-box h3 { font-size: 1.4rem; font-weight: 800; margin-bottom: 6px; }
+    .return-form-box p { color: #666; font-size: 14px; margin-bottom: 28px; }
+    .form-group { margin-bottom: 18px; }
+    .form-group label { display: block; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; color: #666; margin-bottom: 6px; }
+    .form-group input, .form-group select, .form-group textarea { width: 100%; border: 1px solid #e0e0e0; border-radius: 8px; padding: 12px 14px; font-size: 14px; font-family: inherit; outline: none; transition: border-color .2s; }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: #f36f21; }
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .submit-return-btn { background: #f36f21; color: #fff; border: none; padding: 15px 32px; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; transition: background .2s; font-family: inherit; width: 100%; margin-top: 8px; }
+    .submit-return-btn:hover { background: #d15810; }
+    @media (max-width: 900px) {
+      .process-steps { grid-template-columns: repeat(2, 1fr); }
+      .process-steps::before { display: none; }
+      .returns-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 500px) {
+      .process-steps { grid-template-columns: 1fr; }
+      .form-row-2 { grid-template-columns: 1fr; }
+      .info-hero h1 { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+
+      <nav class="navbar">
+        <div class="navbar-top">
+            <div class="logo">
+                <a href="index.html">leez <span>world.</span></a>
+            </div>
+
+            <div class="nav-icons">
+                <a href="login.html" class="user-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 21v-2a4 4 0 0 0-3-3.87"></path>
+                        <path d="M4 21v-2a4 4 0 0 1 3-3.87"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                </a>
+                <a href="wishlist.html" class="wishlist-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                    </svg>
+                </a>
+                <div class="cart-trigger" id="cart-btn">
+                    <a href="cart.html" class="cart-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                            <path d="M16 10a4 4 0 0 1-8 0"></path>
+                        </svg>
+                        <span id="cart-count">0</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+
+        <div class="navbar-bottom">
+            <div class="nav-links" id="navLinks">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="product.html">Shop</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="showroom.html">Showroom</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="FAQ.html">FAQ</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+  <div class="info-hero">
+    <div class="container">
+      <span class="hero-badge"><i class="fas fa-undo" style="margin-right:6px;"></i>Returns Policy</span>
+      <h1>Returns & Exchanges</h1>
+      <p>Not completely happy with your purchase? We make returns simple and stress-free.</p>
+    </div>
+  </div>
+
+  <section class="returns-content">
+    <div class="container">
+
+      <h2 class="section-title" style="text-align:center;margin-bottom:40px;">How Returns Work</h2>
+      <div class="process-steps">
+        <div class="step-item">
+          <div class="step-circle">1</div>
+          <h4>Initiate Return</h4>
+          <p>Fill the return form below or contact us within 14 days of delivery.</p>
+        </div>
+        <div class="step-item">
+          <div class="step-circle">2</div>
+          <h4>Get Approved</h4>
+          <p>Our team reviews your request and sends a return authorisation within 24 hours.</p>
+        </div>
+        <div class="step-item">
+          <div class="step-circle">3</div>
+          <h4>Pack & Ship</h4>
+          <p>Pack the item in original packaging. Our courier will collect from you.</p>
+        </div>
+        <div class="step-item">
+          <div class="step-circle">4</div>
+          <h4>Receive Refund</h4>
+          <p>Refund is processed within 5–7 business days after we receive the item.</p>
+        </div>
+      </div>
+
+      <div class="returns-grid">
+        <div class="ret-card">
+          <div class="ret-card-header">
+            <div class="ret-icon"><i class="fas fa-check-circle"></i></div>
+            <h3>Eligible for Return</h3>
+          </div>
+          <ul class="ret-list">
+            <li><i class="fas fa-check"></i> Items in original, unused condition</li>
+            <li><i class="fas fa-check"></i> Items with original packaging and tags</li>
+            <li><i class="fas fa-check"></i> Items returned within 14 days of delivery</li>
+            <li><i class="fas fa-check"></i> Damaged or defective items (within 30 days)</li>
+            <li><i class="fas fa-check"></i> Wrong item delivered</li>
+            <li><i class="fas fa-check"></i> Significantly different from description</li>
+          </ul>
+        </div>
+        <div class="ret-card">
+          <div class="ret-card-header">
+            <div class="ret-icon" style="background:#fff0f0;"><i class="fas fa-times-circle" style="color:#e74c3c;"></i></div>
+            <h3>Not Eligible for Return</h3>
+          </div>
+          <ul class="ret-list cross">
+            <li><i class="fas fa-times"></i> Items returned after 14 days</li>
+            <li><i class="fas fa-times"></i> Used or assembled items (unless defective)</li>
+            <li><i class="fas fa-times"></i> Items without original packaging</li>
+            <li><i class="fas fa-times"></i> Custom or personalised orders</li>
+            <li><i class="fas fa-times"></i> Items purchased on clearance / final sale</li>
+            <li><i class="fas fa-times"></i> Damage caused by improper use</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2 class="section-title">Refund Timeline</h2>
+      <div class="refund-timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot">1</div>
+          <div class="timeline-body">
+            <h4>Return Request Submitted</h4>
+            <p>You fill the return form and submit your request. You'll receive an acknowledgment email within 2 hours.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot">2</div>
+          <div class="timeline-body">
+            <h4>Return Approved – Within 24 hours</h4>
+            <p>Our team reviews your request. If approved, we send a return authorisation code and arrange pickup.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot">3</div>
+          <div class="timeline-body">
+            <h4>Item Collected – 1–3 business days</h4>
+            <p>Our courier collects the item from your address at a time convenient for you.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot">4</div>
+          <div class="timeline-body">
+            <h4>Inspection Complete – 2 business days</h4>
+            <p>We inspect the returned item to confirm it meets our return criteria.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot">5</div>
+          <div class="timeline-body">
+            <h4>Refund Processed – 5–7 business days</h4>
+            <p>Refund is issued to your original payment method or as store credit (your choice).</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <p><strong>Exchange Policy:</strong> If you'd like to exchange an item for a different size, colour or model, please indicate this on the return form. Exchanges are subject to product availability. Any price difference will be charged or refunded accordingly.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="return-form-section">
+    <div class="container">
+      <div class="return-form-box">
+        <h3>Submit a Return Request</h3>
+        <p>Fill out the form below and our team will get back to you within 24 hours.</p>
+        <form id="returnForm">
+          <div class="form-row-2">
+            <div class="form-group">
+              <label>Full Name</label>
+              <input type="text" id="ret-name" placeholder="Your name" required>
+            </div>
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" id="ret-email" placeholder="example@email.com" required>
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label>Order Reference</label>
+              <input type="text" id="ret-order" placeholder="e.g. LW-ABC123">
+            </div>
+            <div class="form-group">
+              <label>Return Type</label>
+              <select id="ret-type">
+                <option>Return & Refund</option>
+                <option>Exchange</option>
+                <option>Damaged Item</option>
+                <option>Wrong Item Received</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Reason for Return</label>
+            <textarea id="ret-reason" rows="4" placeholder="Please describe why you're returning the item…" required></textarea>
+          </div>
+          <button type="submit" class="submit-return-btn">Submit Return Request</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-main">
+            <div class="footer-col">
+                <h3>leez <span>world.</span></h3>
+                <p>Making everyday life beautiful since 1991. Premium home decoration for modern Nigerian homes.</p>
+                     <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Shop</h4>
+                <a href="product.html?category=living-room">Living Room</a>
+                <a href="product.html?category=bedroom">Bedroom</a>
+                <a href="product.html?category=dining">Dining</a>
+                <a href="product.html?category=kitchen">Kitchen</a>
+                <a href="product.html?category=outdoor">Outdoor</a>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <a href="about.html">About Us</a>
+                <a href="showroom.html">Showroom</a>
+                <a href="blog.html">Blog</a>
+                <a href="contact.html">Contact</a>
+                <a href="careers.html">Careers</a>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <a href="faq.html">FAQ</a>
+                <a href="shipping.html">Shipping Info</a>
+                <a href="returns.html">Returns</a>
+                <a href="track-order.html">Track Order</a>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Us</h4>
+                <p><i class="fas fa-map-marker-alt"></i> funsho william,lagos</p>
+                <p><i class="fas fa-phone"></i> +234 81 293 56 364</p>
+                <p><i class="fas fa-envelope"></i> hello@leezworld.com</p>
+            </div>
+        </div>  
+
+        
+    <!-- Newsletter Section -->
+        <div class="newsletter-content">
+            <h2>Subscribe to Our Newsletter</h2>
+            <p>Get exclusive offers, new arrivals and design tips delivered to your inbox</p>
+            <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
+                <input type="email" placeholder="example@email.com" required>
+                <button type="submit">Subscribe</button>
+            </form>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 1991 Leez World. All rights reserved. | Made with ❤️ in Nigeria</p>
+        </div>
+    </footer>
+
+
+  <div class="cart-sidebar" id="cart-sidebar">
+    <div class="cart-header"><h3>Your Bag</h3><button id="close-cart">&times;</button></div>
+    <div class="cart-items" id="cart-items"><p class="empty-msg">Your bag is empty.</p></div>
+    <div class="cart-footer">
+      <div class="total"><span>Total:</span><span id="cart-total">₦0.00</span></div>
+      <button class="checkout-btn" onclick="checkout()">Checkout</button>
+    </div>
+  </div>
+  <div class="overlay" id="overlay"></div>
+
+  <script src="script.js"></script>
+  <script>
+    document.getElementById('returnForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      var name = document.getElementById('ret-name').value.trim();
+      var email = document.getElementById('ret-email').value.trim();
+      var reason = document.getElementById('ret-reason').value.trim();
+      if (!name || !email || !reason) { showNotification('Please fill all required fields', 'error'); return; }
+      showNotification('Return request submitted! We\'ll respond within 24 hours.');
+      this.reset();
+    });
+  </script>
+</body>
+</html>

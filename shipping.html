@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shipping Information | Leez World</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .info-hero { background: linear-gradient(135deg, #1a1a1a, #2d2d2d); color: #fff; padding: 80px 0; text-align: center; }
+    .info-hero h1 { font-size: 2.8rem; font-weight: 800; margin-bottom: 14px; }
+    .info-hero p { font-size: 1rem; color: rgba(255,255,255,.7); max-width: 560px; margin: 0 auto; }
+    .info-hero .hero-badge { display: inline-block; background: #f36f21; color: #fff; padding: 6px 16px; border-radius: 20px; font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 18px; }
+    .shipping-content { padding: 70px 0; }
+    .shipping-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-bottom: 60px; }
+    .ship-card { background: #fff; border-radius: 16px; padding: 32px; box-shadow: 0 4px 20px rgba(0,0,0,0.07); }
+    .ship-card-header { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
+    .ship-icon { width: 52px; height: 52px; background: #fff8f4; border-radius: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .ship-icon i { font-size: 1.4rem; color: #f36f21; }
+    .ship-card-header h3 { font-size: 1.1rem; font-weight: 700; }
+    .ship-card p { color: #666; font-size: 14px; line-height: 1.75; margin-bottom: 12px; }
+    .ship-card p:last-child { margin-bottom: 0; }
+    .ship-table { width: 100%; border-collapse: collapse; margin-bottom: 50px; }
+    .ship-table th { background: #1a1a1a; color: #fff; padding: 14px 18px; text-align: left; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+    .ship-table th:first-child { border-radius: 10px 0 0 0; }
+    .ship-table th:last-child { border-radius: 0 10px 0 0; }
+    .ship-table td { padding: 16px 18px; font-size: 14px; border-bottom: 1px solid #f0f0f0; color: #444; }
+    .ship-table tr:last-child td { border-bottom: none; }
+    .ship-table tr:nth-child(even) td { background: #fafafa; }
+    .ship-table .highlight { color: #f36f21; font-weight: 700; }
+    .info-box { background: #fff8f4; border-left: 4px solid #f36f21; border-radius: 0 12px 12px 0; padding: 20px 24px; margin-bottom: 24px; }
+    .info-box p { font-size: 14px; color: #555; line-height: 1.7; margin: 0; }
+    .info-box strong { color: #1a1a1a; }
+    .section-title { font-size: 1.6rem; font-weight: 800; margin-bottom: 24px; }
+    @media (max-width: 768px) {
+      .shipping-grid { grid-template-columns: 1fr; }
+      .info-hero h1 { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+
+      <nav class="navbar">
+        <div class="navbar-top">
+            <div class="logo">
+                <a href="index.html">leez <span>world.</span></a>
+            </div>
+<div class="nav-icons">
+                <a href="login.html" class="user-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 21v-2a4 4 0 0 0-3-3.87"></path>
+                        <path d="M4 21v-2a4 4 0 0 1 3-3.87"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                </a>
+                <a href="wishlist.html" class="wishlist-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                    </svg>
+                </a>
+                <div class="cart-trigger" id="cart-btn">
+                    <a href="cart.html" class="cart-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                            <path d="M16 10a4 4 0 0 1-8 0"></path>
+                        </svg>
+                        <span id="cart-count">0</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+
+        <div class="navbar-bottom">
+            <div class="nav-links" id="navLinks">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="product.html">Shop</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="showroom.html">Showroom</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="FAQ.html">FAQ</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+  <div class="info-hero">
+    <div class="container">
+      <span class="hero-badge"><i class="fas fa-truck" style="margin-right:6px;"></i>Delivery Info</span>
+      <h1>Shipping Information</h1>
+      <p>Everything you need to know about how we get your furniture from our showroom to your home.</p>
+    </div>
+  </div>
+
+  <section class="shipping-content">
+    <div class="container">
+
+      <div class="shipping-grid">
+        <div class="ship-card">
+          <div class="ship-card-header">
+            <div class="ship-icon"><i class="fas fa-clock"></i></div>
+            <h3>Processing Time</h3>
+          </div>
+          <p>All orders are processed within <strong>1â€“2 business days</strong> after confirmation. Orders placed after 4pm on Fridays will begin processing the following Monday.</p>
+          <p>You'll receive an email confirmation with your order details immediately after placing your order.</p>
+        </div>
+        <div class="ship-card">
+          <div class="ship-card-header">
+            <div class="ship-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <h3>Delivery Zones</h3>
+          </div>
+          <p>We currently deliver to all <strong>36 states in Nigeria</strong>, including Abuja (FCT). Delivery timelines and fees vary by location.</p>
+          <p>For same-day or next-day delivery in Lagos, place your order before 12pm on a business day.</p>
+        </div>
+        <div class="ship-card">
+          <div class="ship-card-header">
+            <div class="ship-icon"><i class="fas fa-truck"></i></div>
+            <h3>Free Delivery</h3>
+          </div>
+          <p>Enjoy <strong>free delivery within Lagos</strong> on all orders above â‚¦100,000. For orders below this threshold, a delivery fee of â‚¦15,000 applies.</p>
+          <p>Free delivery to other states is available on orders above â‚¦500,000.</p>
+        </div>
+        <div class="ship-card">
+          <div class="ship-card-header">
+            <div class="ship-icon"><i class="fas fa-tools"></i></div>
+            <h3>Assembly Service</h3>
+          </div>
+          <p>Assembly services are available in Lagos for an additional fee starting from â‚¦10,000 depending on the complexity of the furniture piece.</p>
+          <p>Please select the assembly option during checkout or contact us to arrange it separately.</p>
+        </div>
+      </div>
+
+      <h2 class="section-title">Delivery Timelines & Fees</h2>
+      <table class="ship-table">
+        <thead>
+          <tr>
+            <th>Zone</th>
+            <th>Estimated Delivery</th>
+            <th>Standard Fee</th>
+            <th>Free Delivery Threshold</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Lagos (Mainland & Island)</strong></td>
+            <td>1â€“2 business days</td>
+            <td class="highlight">â‚¦15,000</td>
+            <td>Orders above â‚¦100,000</td>
+          </tr>
+          <tr>
+            <td><strong>Abuja (FCT)</strong></td>
+            <td>2â€“4 business days</td>
+            <td class="highlight">â‚¦25,000</td>
+            <td>Orders above â‚¦500,000</td>
+          </tr>
+          <tr>
+            <td><strong>Port Harcourt</strong></td>
+            <td>3â€“5 business days</td>
+            <td class="highlight">â‚¦30,000</td>
+            <td>Orders above â‚¦500,000</td>
+          </tr>
+          <tr>
+            <td><strong>Ibadan / Oyo</strong></td>
+            <td>2â€“3 business days</td>
+            <td class="highlight">â‚¦20,000</td>
+            <td>Orders above â‚¦500,000</td>
+          </tr>
+          <tr>
+            <td><strong>Other South-West States</strong></td>
+            <td>3â€“5 business days</td>
+            <td class="highlight">â‚¦25,000â€“â‚¦35,000</td>
+            <td>Orders above â‚¦600,000</td>
+          </tr>
+          <tr>
+            <td><strong>North / South-East / South-South</strong></td>
+            <td>5â€“7 business days</td>
+            <td class="highlight">â‚¦35,000â€“â‚¦50,000</td>
+            <td>Orders above â‚¦700,000</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="info-box">
+        <p><strong>Please note:</strong> Delivery timelines are estimates and may be affected by public holidays, extreme weather conditions or other unforeseen circumstances. For large or heavy furniture pieces, our team will contact you to schedule a convenient delivery window.</p>
+      </div>
+
+      <div class="info-box">
+        <p><strong>Tracking your order:</strong> Once your order has been dispatched, you will receive a tracking number via SMS and email. Use this number on our <a href="track-order.html" style="color:#f36f21;font-weight:600;">Track Order</a> page to monitor your delivery in real time.</p>
+      </div>
+
+      <h2 class="section-title" style="margin-top:40px;">Important Notes</h2>
+      <div class="shipping-grid">
+        <div class="ship-card">
+          <div class="ship-card-header">
+            <div class="ship-icon"><i class="fas fa-box"></i></div>
+            <h3>Packaging</h3>
+          </div>
+          <p>All items are carefully packaged to prevent damage during transit. Large furniture pieces are wrapped in protective padding and loaded securely.</p>
+        </div>
+        <div class="ship-card">
+          <div class="ship-card-header">
+            <div class="ship-icon"><i class="fas fa-phone-alt"></i></div>
+            <h3>Delivery Confirmation</h3>
+          </div>
+          <p>Our delivery team will call you at least 2 hours before arrival. Please ensure someone is available at the delivery address to receive the item and sign off.</p>
+        </div>
+      </div>
+
+      <div style="text-align:center;margin-top:50px;">
+        <p style="color:#666;margin-bottom:20px;font-size:15px;">Have questions about your delivery? We're here to help.</p>
+        <a href="contact.html" class="cta-button">Contact Support</a>
+      </div>
+    </div>
+  </section>
+
+ 
+    <!-- Footer -->
+    <footer>
+        <div class="footer-main">
+            <div class="footer-col">
+                <h3>leez <span>world.</span></h3>
+                <p>Making everyday life beautiful since 1991. Premium home decoration for modern Nigerian homes.</p>
+                     <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Shop</h4>
+                <a href="product.html?category=living-room">Living Room</a>
+                <a href="product.html?category=bedroom">Bedroom</a>
+                <a href="product.html?category=dining">Dining</a>
+                <a href="product.html?category=kitchen">Kitchen</a>
+                <a href="product.html?category=outdoor">Outdoor</a>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <a href="about.html">About Us</a>
+                <a href="showroom.html">Showroom</a>
+                <a href="blog.html">Blog</a>
+                <a href="contact.html">Contact</a>
+                <a href="careers.html">Careers</a>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <a href="faq.html">FAQ</a>
+                <a href="shipping.html">Shipping Info</a>
+                <a href="returns.html">Returns</a>
+                <a href="track-order.html">Track Order</a>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Us</h4>
+                <p><i class="fas fa-map-marker-alt"></i> funsho william,lagos</p>
+                <p><i class="fas fa-phone"></i> +234 81 293 56 364</p>
+                <p><i class="fas fa-envelope"></i> hello@leezworld.com</p>
+            </div>
+        </div>  
+
+        
+    <!-- Newsletter Section -->
+        <div class="newsletter-content">
+            <h2>Subscribe to Our Newsletter</h2>
+            <p>Get exclusive offers, new arrivals and design tips delivered to your inbox</p>
+            <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
+                <input type="email" placeholder="example@email.com" required>
+                <button type="submit">Subscribe</button>
+            </form>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 1991 Leez World. All rights reserved. | Made with ❤️ in Nigeria</p>
+        </div>
+    </footer>
+
+  <div class="cart-sidebar" id="cart-sidebar">
+    <div class="cart-header"><h3>Your Bag</h3><button id="close-cart">&times;</button></div>
+    <div class="cart-items" id="cart-items"><p class="empty-msg">Your bag is empty.</p></div>
+    <div class="cart-footer">
+      <div class="total"><span>Total:</span><span id="cart-total">â‚¦0.00</span></div>
+      <button class="checkout-btn" onclick="checkout()">Checkout</button>
+    </div>
+  </div>
+  <div class="overlay" id="overlay"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
